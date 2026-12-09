@@ -1,244 +1,207 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Ghana Quiz Earn</title>
+<meta name="description" content="Play quizzes and learn Ghana history.">
 
-<meta name="description" content="Play quizzes, learn Ghana history, earn rewards and withdraw instantly.">
-
-<!-- Adsense -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1849701324178459"
+<!-- Google AdSense: keep one copy if your site is approved -->
+<script async
+src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1849701324178459"
 crossorigin="anonymous"></script>
 
+<meta name="monetag" content="a9d10824ed7ee564d0a3d9b9c51c00e0">
+
 <style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Segoe UI',sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
 }
 
-body{
-background:#0f172a;
-color:white;
-overflow-x:hidden;
+body {
+    background: #0f172a;
+    color: white;
+    overflow-x: hidden;
 }
 
-/* HERO */
-
-.hero{
-min-height:100vh;
-display:flex;
-justify-content:center;
-align-items:center;
-padding:30px;
-text-align:center;
-background:
-linear-gradient(
-135deg,
-#0f172a,
-#1e293b,
-#0f172a
-);
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    text-align: center;
+    background: linear-gradient(135deg,#0f172a,#1e293b,#0f172a);
 }
 
-.hero-content{
-max-width:700px;
+.hero-content {
+    max-width: 700px;
 }
 
-.hero-avatar{
-width:180px;
-height:180px;
-border-radius:50%;
-object-fit:cover;
-border:5px solid #22c55e;
-box-shadow:0 0 40px rgba(34,197,94,.8);
+.hero-avatar {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #22c55e;
+    box-shadow: 0 0 40px rgba(34,197,94,.8);
 }
 
-.hero h1{
-font-size:60px;
-margin-top:20px;
-color:#22c55e;
+.hero h1 {
+    font-size: 60px;
+    margin-top: 20px;
+    color: #22c55e;
 }
 
-.hero p{
-font-size:20px;
-margin-top:10px;
-color:#cbd5e1;
+.hero p {
+    font-size: 20px;
+    margin-top: 10px;
+    color: #cbd5e1;
 }
 
-.verified{
-display:inline-block;
-margin-top:15px;
-background:#1877f2;
-padding:10px 20px;
-border-radius:50px;
-font-weight:bold;
+.verified {
+    display: inline-block;
+    margin-top: 15px;
+    background: #1877f2;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: bold;
 }
 
-.hero-buttons{
-margin-top:30px;
+.hero-buttons {
+    margin-top: 30px;
 }
 
-.btn{
-padding:15px 35px;
-border:none;
-border-radius:15px;
-font-size:18px;
-cursor:pointer;
-margin:5px;
-transition:.3s;
-font-weight:bold;
+.btn {
+    display: inline-block;
+    padding: 15px 35px;
+    border: none;
+    border-radius: 15px;
+    font-size: 18px;
+    cursor: pointer;
+    margin: 5px;
+    transition: .3s;
+    font-weight: bold;
+    text-decoration: none;
 }
 
-.btn:hover{
-transform:translateY(-3px);
+.btn:hover {
+    transform: translateY(-3px);
 }
 
-.signup{
-background:#22c55e;
-color:black;
+.signup {
+    background: #22c55e;
+    color: black;
 }
 
-.login{
-background:#2563eb;
-color:white;
+.login {
+    background: #2563eb;
+    color: white;
 }
 
-/* STATS */
-
-.stats{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-gap:20px;
-padding:30px;
-max-width:1000px;
-margin:auto;
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+    gap: 20px;
+    padding: 30px;
+    max-width: 1000px;
+    margin: auto;
 }
 
-.stat{
-background:#1e293b;
-padding:25px;
-border-radius:20px;
-text-align:center;
-box-shadow:0 10px 30px rgba(0,0,0,.3);
+.stat {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,.3);
 }
 
-.stat h2{
-color:#22c55e;
-font-size:32px;
+.stat h2 {
+    color: #22c55e;
+    font-size: 32px;
 }
 
-/* CARDS */
-
-.glass-card{
-max-width:1000px;
-margin:20px auto;
-padding:25px;
-border-radius:20px;
-background:rgba(255,255,255,.05);
-backdrop-filter:blur(20px);
-border:1px solid rgba(255,255,255,.1);
+.glass-card {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,.1);
 }
 
-.glass-card h3{
-margin-bottom:15px;
-color:#22c55e;
+.glass-card h3 {
+    margin-bottom: 15px;
+    color: #22c55e;
 }
 
-.glass-card p{
-line-height:1.8;
-color:#cbd5e1;
+.glass-card p {
+    line-height: 1.8;
+    color: #cbd5e1;
 }
 
-/* FOUNDER */
-
-.founder{
-max-width:600px;
-margin:40px auto;
-padding:30px;
-text-align:center;
-background:#1e293b;
-border-radius:25px;
+.founder {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    text-align: center;
+    background: #1e293b;
+    border-radius: 25px;
 }
 
-.founder-img{
-width:160px;
-height:160px;
-border-radius:50%;
-object-fit:cover;
-border:4px solid #22c55e;
+.founder-img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #22c55e;
 }
 
-.badge{
-background:#1877f2;
-padding:5px 12px;
-border-radius:30px;
-font-size:12px;
+.badge {
+    background: #1877f2;
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-size: 12px;
 }
 
-.contact{
-margin-top:20px;
+.contact {
+    margin-top: 20px;
 }
 
-.contact a{
-display:inline-block;
-padding:12px 25px;
-margin:5px;
-border-radius:12px;
-text-decoration:none;
-color:white;
-font-weight:bold;
+.contact a {
+    display: inline-block;
+    padding: 12px 25px;
+    margin: 5px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
 }
 
-.whatsapp{
-background:#25D366;
+.whatsapp {
+    background: #25D366;
 }
 
-.email{
-background:#2563eb;
+.email {
+    background: #2563eb;
 }
 
-/* FOOTER */
-
-footer{
-padding:30px;
-text-align:center;
-color:#94a3b8;
-}
-
-@media(max-width:768px){
-
-.hero h1{
-font-size:36px;
-}
-
-.hero-avatar{
-width:130px;
-height:130px;
-}
-
-.btn{
-width:100%;
-}
-
-}
-<style>
-/* ==============================
-   MONETAG AD CONTAINERS
-   ============================== */
+/* Advertisement containers */
 
 .ad-container {
     width: 100%;
     max-width: 728px;
-    margin: 20px auto;
+    min-height: 90px;
+    margin: 25px auto;
     padding: 10px;
     text-align: center;
-    box-sizing: border-box;
+    overflow: hidden;
 }
 
 .ad-label {
@@ -246,69 +209,74 @@ width:100%;
     font-size: 10px;
     color: #94a3b8;
     margin-bottom: 6px;
-    text-transform: uppercase;
     letter-spacing: 1px;
 }
 
-/* Mobile */
-@media (max-width: 600px) {
-    .ad-container {
-        max-width: 100%;
-        margin: 15px auto;
-        padding: 5px;
+footer {
+    padding: 30px;
+    text-align: center;
+    color: #94a3b8;
+}
+
+@media(max-width:768px) {
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-avatar {
+        width: 130px;
+        height: 130px;
+    }
+
+    .btn {
+        display: block;
+        width: 100%;
+    }
+
+    .glass-card,
+    .founder {
+        margin: 20px 12px;
     }
 }
 </style>
-</style>
-<script>(function(s){s.dataset.zone='10960796',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1849701324178459"
-     crossorigin="anonymous"></script>
-<meta name="monetag" content="a9d10824ed7ee564d0a3d9b9c51c00e0">
-<script src="https://quge5.com/88/tag.min.js" data-zone="235990" async data-cfasync="false"></script>
-
 </head>
 
 <body>
+
 <!-- TOP AD -->
 <div class="ad-container">
-    <span class="ad-label">Advertisement</span>
-
-    <!-- Monetag ad code goes here -->
+    <span class="ad-label">ADVERTISEMENT</span>
+    <!-- Insert approved Monetag banner code here -->
 </div>
-<section class="hero">
 
+<section class="hero">
 <div class="hero-content">
 
-<img src="mc.obedient.jpg" class="hero-avatar">
+<img src="mc.obedient.jpg" class="hero-avatar" alt="Founder">
 
 <h1>🇬🇭 Ghana Quiz Earn</h1>
 
-<p>
-Learn • Earn • Withdraw Instantly
-</p>
+<p>Learn • Earn • Withdraw Instantly</p>
 
 <div class="verified">
-✓ Mc.Obedient • Verified Founder
+✓ Mc.Obedient • Founder
 </div>
 
 <div class="hero-buttons">
 
-<button class="btn signup"
-onclick="window.location.href='signup.html'">
+<a class="btn signup" href="signup.html">
 Create Account
-</button>
+</a>
 
-<button class="btn login"
-onclick="window.location.href='login.html'">
+<a class="btn login" href="login.html">
 Login
-</button>
+</a>
 
 </div>
-
 </div>
-
 </section>
 
+<!-- STATS -->
 <section class="stats">
 
 <div class="stat">
@@ -325,17 +293,17 @@ Login
 <h2>100+</h2>
 <span>Quiz Questions</span>
 </div>
+
+</section>
+
 <!-- MIDDLE AD -->
 <div class="ad-container">
-    <span class="ad-label">Advertisement</span>
-
-    <!-- Monetag ad code goes here -->
+    <span class="ad-label">ADVERTISEMENT</span>
+    <!-- Insert approved Monetag banner code here -->
 </div>
-</section>
 
 <div class="glass-card">
 <h3>💡 How It Works</h3>
-
 <p>
 1. Create an account.<br>
 2. Deposit at least ₵20.<br>
@@ -347,42 +315,37 @@ Login
 
 <div class="glass-card">
 <h3>📖 About Us</h3>
-
 <p>
-Ghana Quiz Earn is an educational rewards platform that allows users
-to test their knowledge while earning rewards. Our mission is to make
-learning fun, engaging and rewarding.
+Ghana Quiz Earn is an educational rewards platform
+that allows users to test their knowledge while learning.
 </p>
 </div>
 
 <div class="glass-card">
 <h3>🔒 Privacy Policy</h3>
-
 <p>
-We respect your privacy. User information is protected and never sold
-to third parties. Payments are processed securely through trusted
-providers.
+We respect your privacy. Explain clearly what information
+you collect, how it is used, and which providers process it.
 </p>
 </div>
 
 <div class="glass-card">
 <h3>📜 Terms & Conditions</h3>
-
 <p>
 Users must provide accurate information.
 Fraudulent activity may result in suspension.
 Minimum withdrawal is ₵50.
-Deposits are non-refundable.
+Deposits and withdrawals are subject to the published terms.
 </p>
 </div>
 
 <div class="founder">
 
-<img src="mc.obedient.jpg" class="founder-img">
+<img src="mc.obedient.jpg" class="founder-img" alt="Founder">
 
 <h2>
 Mc.Obedient
-<span class="badge">Verified</span>
+<span class="badge">Founder</span>
 </h2>
 
 <p style="margin-top:10px;color:#cbd5e1;">
@@ -391,26 +354,19 @@ Founder • Creator • Music Artist
 
 <div class="contact">
 
-<a class="whatsapp"
-href="https://wa.me/233534660385">
+<a class="whatsapp" href="https://wa.me/233534660385">
 WhatsApp
 </a>
 
-<a class="email"
-href="mailto:gloriadake60@gmail.com">
+<a class="email" href="mailto:gloriadake60@gmail.com">
 Email
 </a>
 
 </div>
-
 </div>
 
 <footer>
-
-<p>
-© 2026 Ghana Quiz Earn. All Rights Reserved.
-</p>
-
+<p>© 2026 Ghana Quiz Earn. All Rights Reserved.</p>
 </footer>
 
 </body>
