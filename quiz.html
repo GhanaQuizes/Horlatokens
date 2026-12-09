@@ -1,232 +1,553 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <script>(function(s){s.dataset.zone='10960796',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-  <title>Horla Tokens</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1220">
+
+<title>Ghana Quiz Earn - Dashboard</title>
+
+<!-- Firebase -->
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Paystack -->
+<script src="https://js.paystack.co/v1/inline.js"></script>
+
 <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
 body {
-  background: #0b1a2b;
-  font-family: Arial, sans-serif;
-  color: white;
-  text-align: center;
-  margin: 0;
-  padding: 0;
+    background: #0b1220;
+    color: #f8fafc;
+    min-height: 100vh;
+    overflow-x: hidden;
 }
 
-/* Container */
+:root {
+    --green: #22c55e;
+    --blue: #3b82f6;
+    --card: #151f32;
+    --muted: #94a3b8;
+}
+
+/* HEADER */
+
+.header {
+    background: #111c2e;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #263449;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--green);
+}
+
+.logo span {
+    color: white;
+}
+
+.header-tag {
+    font-size: 12px;
+    background: #173b2b;
+    color: #4ade80;
+    padding: 7px 12px;
+    border-radius: 30px;
+}
+
+/* MAIN */
+
 .container {
-  max-width: 500px;
-  margin: auto;
-  padding: 20px;
+    width: 100%;
+    max-width: 1050px;
+    padding: 25px 18px 50px;
+    margin: auto;
 }
 
-/* Title */
-h2 {
-  margin-bottom: 20px;
+.welcome {
+    margin-bottom: 25px;
 }
 
-/* Timer */
-#timer {
-  font-size: 18px;
-  margin: 10px 0;
-  color: #00ffcc;
+.welcome h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
 }
 
-/* Question */
-#question {
-  font-size: 22px;
-  margin: 20px 0;
-  font-weight: bold;
+.welcome p {
+    color: var(--muted);
+    font-size: 14px;
 }
 
-/* Buttons */
+/* BALANCE CARD */
+
+.balance-card {
+    background: linear-gradient(135deg, #14532d, #166534, #15803d);
+    border-radius: 22px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.25);
+}
+
+.balance-title {
+    color: #dcfce7;
+    font-size: 14px;
+}
+
+#balance {
+    font-size: 30px;
+    font-weight: 800;
+    margin: 12px 0 20px;
+    color: white;
+}
+
+.balance-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    flex: 1;
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+    background: white;
+    color: #14532d;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.withdraw-btn {
+    background: #0f172a;
+    color: white;
+    border: 1px solid #86efac;
+}
+
 button {
-  width: 100%;
-  padding: 15px;
-  margin: 10px 0;
-  border: none;
-  border-radius: 6px;
-  font-size: 16px;
-  cursor: pointer;
-  transition: 0.3s;
+    transition: .2s;
 }
 
-/* Answer buttons */
+button:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+
+/* TIMER */
+
+.timer-card {
+    background: var(--card);
+    border: 1px solid #263449;
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.timer-label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+#timer {
+    color: #4ade80;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+/* QUIZ */
+
+.quiz-card {
+    background: var(--card);
+    border: 1px solid #263449;
+    border-radius: 22px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.quiz-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.quiz-heading h2 {
+    font-size: 19px;
+}
+
+.quiz-badge {
+    background: #183d2b;
+    color: #4ade80;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.warning {
+    color: #fbbf24;
+    font-size: 13px;
+    margin-bottom: 20px;
+    background: #352a16;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+#question {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 20px 0;
+    text-align: left;
+}
+
+#options {
+    display: grid;
+    gap: 12px;
+}
+
 #options button {
-  background: #0a8f08;
-  color: white;
+    width: 100%;
+    padding: 16px;
+    background: #202d42;
+    border: 1px solid #34445e;
+    border-radius: 13px;
+    color: white;
+    text-align: left;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 0;
 }
 
 #options button:hover {
-  background: #0cc20c;
+    background: #17452f;
+    border-color: var(--green);
 }
 
-/* Action buttons */
-.action-btn {
-  background: #00a000;
-  font-weight: bold;
+/* TRANSACTIONS */
+
+.section-card {
+    background: var(--card);
+    border: 1px solid #263449;
+    padding: 22px;
+    border-radius: 20px;
+    margin-bottom: 25px;
 }
 
-.action-btn:hover {
-  background: #00c800;
+.section-title {
+    font-size: 19px;
+    margin-bottom: 18px;
 }
 
-/* Withdraw button (special color) */
-.withdraw-btn {
-  background: #009688;
+.refresh-btn {
+    background: #243b62;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 15px;
 }
 
-.withdraw-btn:hover {
-  background: #00bfa5;
-}
-
-/* Balance */
-#balance {
-  font-size: 18px;
-  margin-bottom: 15px;
-  color: #ffd700;
-}
-
-/* Transaction box */
 #transactions {
-  margin-top: 20px;
-  text-align: left;
+    text-align: left;
 }
 
 .transaction-card {
-  background: #132c4c;
-  padding: 10px;
-  border-radius: 6px;
-  margin-bottom: 10px;
+    background: #202d42;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #34445e;
 }
-  <style>
-/* ==============================
-   MONETAG AD CONTAINERS
-   ============================== */
 
-.ad-container {
-    width: 100%;
-    max-width: 728px;
-    margin: 20px auto;
-    padding: 10px;
+/* PROFILE */
+
+.profile-container {
+    background: var(--card);
+    border: 1px solid #263449;
+    padding: 25px;
+    border-radius: 20px;
     text-align: center;
-    box-sizing: border-box;
+    max-width: 420px;
+    margin: 30px auto;
 }
 
-.ad-label {
+#profilePic {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--green);
+    cursor: pointer;
+}
+
+.name {
+    margin-top: 12px;
+    font-size: 19px;
+}
+
+.verified {
+    color: #3b82f6;
+}
+
+.contact-box {
+    display: none;
+    margin-top: 20px;
+}
+
+.contact-btn {
     display: block;
-    font-size: 10px;
-    color: #94a3b8;
-    margin-bottom: 6px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    padding: 13px;
+    margin: 10px 0;
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
 }
 
-/* Mobile */
-@media (max-width: 600px) {
-    .ad-container {
-        max-width: 100%;
-        margin: 15px auto;
-        padding: 5px;
+.whatsapp {
+    background: #16a34a;
+}
+
+.email {
+    background: #2563eb;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    font-size: 12px;
+    border-top: 1px solid #263449;
+}
+
+@media(max-width:600px) {
+    .header {
+        padding: 15px;
+    }
+
+    .container {
+        padding: 20px 14px 40px;
+    }
+
+    .welcome h1 {
+        font-size: 23px;
+    }
+
+    .quiz-card {
+        padding: 18px;
+    }
+
+    #question {
+        font-size: 18px;
+    }
+
+    .balance-card {
+        padding: 20px;
+    }
+
+    .balance-actions {
+        flex-direction: column;
+    }
+
+    .timer-card {
+        padding: 15px;
     }
 }
 </style>
-</style>
-<meta name="theme-color" content="#0f172a">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1849701324178459"
-     crossorigin="anonymous"></script>
-<meta name="monetag" content="a9d10824ed7ee564d0a3d9b9c51c00e0">
-<script src="https://quge5.com/88/tag.min.js" data-zone="235990" async data-cfasync="false"></script>
 </head>
+
 <body>
-<!-- TOP AD -->
-<div class="ad-container">
-    <span class="ad-label">Advertisement</span>
 
-    <!-- Monetag ad code goes here -->
-</div>
-<div class="container">
-  <h2>Answer & Earn Horla Tokens</h2>
-<p style="color:red;">⚠️ Questions may be tricky. Read carefully!</p>
-    <h2>Transaction History</h2>
+<!-- HEADER -->
 
-  <button class="action-btn" onclick="loadTransactions()">Refresh History</button>
-  <button class="action-btn" onclick="deposit()">Deposit Money</button>
+<header class="header">
+    <div class="logo">🇬🇭 GHANA <span>QUIZ EARN</span></div>
+    <div class="header-tag">QUIZ DASHBOARD</div>
+</header>
 
-  <p id="balance">Balance: ₵0</p>
+<main class="container">
 
-  <p id="timer">Time left: 10s</p>
+    <!-- WELCOME -->
 
-  <div id="question"></div>
+    <section class="welcome">
+        <h1>Welcome to Your Dashboard 👋</h1>
+        <p>Test your knowledge and learn something new every day.</p>
+    </section>
 
-  <div id="options"></div>
+    <!-- BALANCE -->
 
-  <button class="withdraw-btn" onclick="withdraw()">Withdraw</button>
+    <section class="balance-card">
 
-  <div id="transactions"></div>
+        <p class="balance-title">Your Available Balance</p>
 
-</div>
-  <!-- MIDDLE AD -->
-<div class="ad-container">
-    <span class="ad-label">Advertisement</span>
+        <p id="balance">Balance: ₵0</p>
 
-    <!-- Monetag ad code goes here -->
-</div>
+        <div class="balance-actions">
+
+            <button class="action-btn" onclick="deposit()">
+                + Deposit Money
+            </button>
+
+            <button class="action-btn withdraw-btn" onclick="withdraw()">
+                Withdraw
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- TIMER -->
+
+    <section class="timer-card">
+
+        <div>
+            <p class="timer-label">QUESTION TIMER</p>
+            <p style="font-size:13px;margin-top:5px;color:#cbd5e1;">
+                Answer before time runs out
+            </p>
+        </div>
+
+        <div id="timer">Time left: 10s</div>
+
+    </section>
+
+    <!-- QUIZ -->
+
+    <section class="quiz-card">
+
+        <div class="quiz-heading">
+            <h2>🧠 Knowledge Challenge</h2>
+            <span class="quiz-badge">LIVE QUIZ</span>
+        </div>
+
+        <div class="warning">
+            ⚠️ Read every question carefully before selecting an answer.
+        </div>
+
+        <div id="question">
+            Loading your question...
+        </div>
+
+        <div id="options"></div>
+
+    </section>
+
+    <!-- TRANSACTIONS -->
+
+    <section class="section-card">
+
+        <h2 class="section-title">📊 Transaction History</h2>
+
+        <button class="refresh-btn" onclick="loadTransactions()">
+            ↻ Refresh History
+        </button>
+
+        <div id="transactions">
+            Your transaction history will appear here.
+        </div>
+
+    </section>
+
+    <!-- PROFILE -->
+
+    <section class="profile-container">
+
+        <img
+            src="40131a5baa3da84ba14254d65435c187~tplv-tiktokx-cropcenter_1080_1080.jpeg"
+            id="profilePic"
+            alt="Mc.Obedient profile"
+        >
+
+        <h3 class="name">
+            Mc.Obedient <span class="verified">✔</span>
+        </h3>
+
+        <p style="color:#94a3b8;font-size:13px;margin-top:8px;">
+            Founder • Ghana Quiz Earn
+        </p>
+
+        <div id="contactBox" class="contact-box">
+
+            <a href="https://wa.me/233534660385"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="contact-btn whatsapp">
+                WhatsApp
+            </a>
+
+            <a href="mailto:mercifulg6@gmail.com"
+               class="contact-btn email">
+                Email
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 Ghana Quiz Earn. All Rights Reserved.
+</footer>
+
+<!-- FIREBASE CONFIGURATION -->
+
 <script>
 const firebaseConfig = {
-  apiKey: "AIzaSyAKv8UI97QASjdizQJ81ebnusWoTLSHqYQ",
-  authDomain: "ghana-quiz-earn.firebaseapp.com",
-  projectId: "ghana-quiz-earn"
+    apiKey: "AIzaSyAKv8UI97QASjdizQJ81ebnusWoTLSHqYQ",
+    authDomain: "ghana-quiz-earn.firebaseapp.com",
+    projectId: "ghana-quiz-earn"
 };
 
-firebase.initializeApp(firebaseConfig);
+if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+}
+
 const db = firebase.firestore();
 </script>
+
+<!-- EXISTING QUIZ SYSTEM: LOAD ONLY ONCE -->
+
 <script src="quiz.js"></script>
-<script src="https://js.paystack.co/v1/inline.js"></script>
-<script src="quiz.js"></script>
-<!-- 🔥 PROFILE SECTION -->
-<div class="profile-container">
-  <img src="40131a5baa3da84ba14254d65435c187~tplv-tiktokx-cropcenter_1080_1080.jpeg" id="profilePic" />
 
-  <h3 class="name">
-    Mc.Obedient <span class="verified">✔</span>
-  </h3>
+<!-- PROFILE CONTACT POPUP -->
 
-  <!-- Hidden Contact Popup -->
-  <div id="contactBox" class="contact-box">
-    <a href="https://wa.me/233534660385" target="_blank" class="contact-btn whatsapp">
-      WhatsApp
-    </a>
-
-    <a href="mailto:mercifulg6@gmail.com" class="contact-btn email">
-      Email
-    </a>
-  </div>
-</div>
 <script>
 const profilePic = document.getElementById("profilePic");
 const contactBox = document.getElementById("contactBox");
 
-profilePic.onclick = function () {
-  if (contactBox.style.display === "none") {
-    contactBox.style.display = "block";
-  } else {
-    contactBox.style.display = "none";
-  }
-};
-</script>
-  <!-- MIDDLE AD -->
-<div class="ad-container">
-    <span class="ad-label">Advertisement</span>
+profilePic.addEventListener("click", function() {
 
-    <!-- Monetag ad code goes here -->
-</div>
-</div>
+    const isHidden = getComputedStyle(contactBox).display === "none";
+
+    contactBox.style.display = isHidden ? "block" : "none";
+
+});
+</script>
+
 </body>
 </html>
