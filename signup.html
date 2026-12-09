@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Sign Up - Ghana Quiz Earn</title>
- <script>(function(s){s.dataset.zone='10960796',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
 <style>
 * {
   margin: 0;
@@ -19,19 +20,19 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  min-height: 100vh;
+  padding: 20px;
   color: white;
 }
 
 .container {
   width: 100%;
   max-width: 400px;
-  padding: 20px;
 }
 
 .card {
   background: #1e293b;
-  padding: 20px;
+  padding: 25px;
   border-radius: 15px;
   box-shadow: 0 0 20px rgba(0,0,0,0.3);
 }
@@ -73,6 +74,11 @@ button:hover {
   opacity: 0.9;
 }
 
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .link {
   text-align: center;
   margin-top: 15px;
@@ -87,72 +93,62 @@ button:hover {
 .link a:hover {
   text-decoration: underline;
 }
-<style>
-/* ==============================
-   MONETAG AD CONTAINERS
-   ============================== */
 
-.ad-container {
-    width: 100%;
-    max-width: 728px;
-    margin: 20px auto;
-    padding: 10px;
-    text-align: center;
-    box-sizing: border-box;
-}
-
-.ad-label {
-    display: block;
-    font-size: 10px;
-    color: #94a3b8;
-    margin-bottom: 6px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-    .ad-container {
-        max-width: 100%;
-        margin: 15px auto;
-        padding: 5px;
-    }
+.message {
+  margin-top: 12px;
+  font-size: 13px;
+  text-align: center;
+  color: #fca5a5;
 }
 </style>
-</style>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1849701324178459"
-     crossorigin="anonymous"></script>
-<meta name="monetag" content="a9d10824ed7ee564d0a3d9b9c51c00e0">
-<script src="https://quge5.com/88/tag.min.js" data-zone="235990" async data-cfasync="false"></script>
 </head>
 
 <body>
-<!-- TOP AD -->
-<div class="ad-container">
-    <span class="ad-label">Advertisement</span>
 
-    <!-- Monetag ad code goes here -->
-</div>
 <div class="container">
   <div class="card">
+
     <h2>Create Account</h2>
 
-    <input type="email" id="email" placeholder="Enter your email">
-    <input type="password" id="password" placeholder="Create password">
+    <form id="signupForm">
 
-    <button onclick="signup()">Sign Up</button>
+      <input
+        type="email"
+        id="email"
+        placeholder="Enter your email"
+        autocomplete="email"
+        required
+      >
+
+      <input
+        type="password"
+        id="password"
+        placeholder="Create password (at least 6 characters)"
+        autocomplete="new-password"
+        minlength="6"
+        required
+      >
+
+      <button type="submit" id="signupButton">
+        Sign Up
+      </button>
+
+      <p class="message" id="message" role="status"></p>
+
+    </form>
 
     <div class="link">
-      Already have an account? <a href="login.html">Login</a>
+      Already have an account?
+      <a href="login.html">Login</a>
     </div>
+
+    <div class="link">
+      <a href="index.html">Back to Home</a>
+    </div>
+
   </div>
 </div>
-<!-- MIDDLE AD -->
-<div class="ad-container">
-    <span class="ad-label">Advertisement</span>
 
-    <!-- Monetag ad code goes here -->
-</div>
 <!-- Firebase -->
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
@@ -163,27 +159,48 @@ const firebaseConfig = {
   authDomain: "ghana-quiz-earn.firebaseapp.com"
 };
 
-firebase.initializeApp(firebaseConfig);
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
 
-function signup() {
-  const email = document.getElementById("email").value;
+const auth = firebase.auth();
+
+document.getElementById("signupForm")
+.addEventListener("submit", async function(e) {
+
+  e.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
-  firebase.auth().createUserWithEmailAndPassword(email, password)
-    .then(() => {
-      alert("Account created successfully!");
-      window.location.href = "quiz.html";
-    })
-    .catch(err => {
-      alert(err.message);
-    });
-}
-</script>
-<!-- MIDDLE AD -->
-<div class="ad-container">
-    <span class="ad-label">Advertisement</span>
+  const button = document.getElementById("signupButton");
+  const message = document.getElementById("message");
 
-    <!-- Monetag ad code goes here -->
-</div>
+  button.disabled = true;
+  button.textContent = "Creating Account...";
+  message.textContent = "";
+
+  try {
+
+    await auth.createUserWithEmailAndPassword(email, password);
+
+    message.style.color = "#22c55e";
+    message.textContent = "Account created successfully!";
+
+    window.location.href = "quiz.html";
+
+  } catch(error) {
+
+    message.style.color = "#fca5a5";
+    message.textContent = error.message;
+
+    button.disabled = false;
+    button.textContent = "Sign Up";
+
+  }
+
+});
+</script>
+
 </body>
 </html>
