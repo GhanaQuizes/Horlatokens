@@ -1,498 +1,409 @@
-let balance = 0;
 let current = 0;
-let timer;
+let timer = null;
 let timeLeft = 10;
 let answered = false;
+let score = 0;
 
-// ================= REWARD =================
-function getReward(difficulty) {
-  if (difficulty === "easy") return 0.1;
-  if (difficulty === "medium") return 0.25;
-  if (difficulty === "hard") return 0.5;
-  return 0.25;
-}
-
-// ================= QUESTIONS =================
-// ✅ KEEP YOUR QUESTIONS HERE (UNCHANGED)
+// Keep your existing questions array above this code.
 const questions = [
-
-  // 🧠 TRICKY / CONFUSING QUESTIONS
-
   {
-    question: "Ghana gained independence in 1957, but became a republic in?",
-    options: ["1957", "1958", "1960", "1966"],
-    answer: "1960",
-    difficulty: "medium"
+    question: "What is the capital city of Ghana?",
+    options: ["Kumasi", "Accra", "Tamale", "Ho"],
+    answer: "Accra"
   },
   {
-    question: "Who was Ghana’s first President AFTER independence?",
-    options: ["Kwame Nkrumah", "J.B Danquah", "Edward Akufo-Addo", "None"],
-    answer: "Kwame Nkrumah",
-    difficulty: "easy"
+    question: "Who was Ghana's first President?",
+    options: ["J. J. Rawlings", "John Kufuor", "Kwame Nkrumah", "Edward Akufo-Addo"],
+    answer: "Kwame Nkrumah"
   },
   {
-    question: "Who invited Nkrumah back to Gold Coast?",
-    options: ["Ako Adjei", "J.B Danquah", "Paa Grant", "Nkrumah invited himself"],
-    answer: "Ako Adjei",
-    difficulty: "medium"
+    question: "When did Ghana gain independence?",
+    options: ["1956", "1957", "1960", "1966"],
+    answer: "1957"
   },
   {
-    question: "Which came FIRST?",
-    options: ["CPP", "UGCC", "NLM", "PNDC"],
-    answer: "UGCC",
-    difficulty: "medium"
+    question: "What is the currency of Ghana?",
+    options: ["Naira", "Cedi", "Dollar", "Rand"],
+    answer: "Cedi"
   },
   {
-    question: "The 1948 riots were caused by?",
-    options: [
-      "Ex-servicemen protest",
-      "Tax increase",
-      "Food shortage",
-      "All of the above"
-    ],
-    answer: "Ex-servicemen protest",
-    difficulty: "hard"
+    question: "What is Ghana's national language?",
+    options: ["Twi", "Ewe", "English", "Ga"],
+    answer: "English"
   },
   {
-    question: "Which one is NOT a Ghanaian political party before independence?",
-    options: ["CPP", "UGCC", "NLM", "NDC"],
-    answer: "NDC",
-    difficulty: "hard"
+    question: "Which ocean borders Ghana?",
+    options: ["Indian Ocean", "Atlantic Ocean", "Pacific Ocean", "Arctic Ocean"],
+    answer: "Atlantic Ocean"
   },
   {
-    question: "Which year is closest to Ghana’s independence?",
-    options: ["1956", "1957", "1958", "1960"],
-    answer: "1957",
-    difficulty: "easy"
+    question: "What is the largest city in Ghana?",
+    options: ["Ho", "Accra", "Cape Coast", "Sunyani"],
+    answer: "Accra"
   },
   {
-    question: "Who led Ghana to independence BUT was later overthrown?",
-    options: ["Nkrumah", "Rawlings", "Busia", "Limann"],
-    answer: "Nkrumah",
-    difficulty: "medium"
+    question: "Which region is Ho located in?",
+    options: ["Ashanti", "Volta", "Central", "Eastern"],
+    answer: "Volta"
   },
   {
-    question: "Which of these is NOT a region in Ghana?",
-    options: ["Ashanti", "Volta", "Greater Accra", "Lagos"],
-    answer: "Lagos",
-    difficulty: "easy"
+    question: "What is the name of Ghana's national football team?",
+    options: ["Eagles", "Black Stars", "Lions", "Warriors"],
+    answer: "Black Stars"
   },
   {
-    question: "What does 'Gold Coast' refer to?",
-    options: [
-      "Colonial name of Ghana",
-      "A mining company",
-      "A region in Ashanti",
-      "A British law"
-    ],
-    answer: "Colonial name of Ghana",
-    difficulty: "easy"
-  },
-
-  // 😈 CONFUSION QUESTIONS
-
-  {
-    question: "Which one is correct?",
-    options: [
-      "Ghana became independent in 1957",
-      "Ghana became a republic in 1957",
-      "Ghana became independent in 1960",
-      "Ghana became a colony in 1957"
-    ],
-    answer: "Ghana became independent in 1957",
-    difficulty: "hard"
+    question: "Which lake is famous for being one of the world's largest artificial lakes?",
+    options: ["Lake Bosomtwe", "Lake Volta", "Lake Victoria", "Lake Chad"],
+    answer: "Lake Volta"
   },
   {
-    question: "Which leader ruled BOTH as military and civilian?",
-    options: ["Rawlings", "Nkrumah", "Busia", "Limann"],
-    answer: "Rawlings",
-    difficulty: "medium"
+    question: "What is the national capital of the United Kingdom?",
+    options: ["Manchester", "London", "Birmingham", "Liverpool"],
+    answer: "London"
   },
   {
-    question: "Which is the correct order?",
-    options: [
-      "UGCC → CPP → Independence",
-      "CPP → UGCC → Independence",
-      "Independence → UGCC → CPP",
-      "CPP → Independence → UGCC"
-    ],
-    answer: "UGCC → CPP → Independence",
-    difficulty: "hard"
+    question: "How many days are in a leap year?",
+    options: ["364", "365", "366", "367"],
+    answer: "366"
   },
   {
-    question: "Which year did NOT have a major Ghana political change?",
-    options: ["1957", "1960", "1966", "1955"],
-    answer: "1955",
-    difficulty: "hard"
+    question: "Which planet is known as the Red Planet?",
+    options: ["Venus", "Mars", "Jupiter", "Mercury"],
+    answer: "Mars"
   },
   {
-    question: "Who was NOT overthrown by military?",
-    options: ["Nkrumah", "Busia", "Limann", "Rawlings"],
-    answer: "Rawlings",
-    difficulty: "hard"
-  },
-
-  // 🧠 VERY TRICKY (ATTENTION TEST)
-
-  {
-    question: "Select the correct spelling:",
-    options: ["Kwame Nkrumah", "Kwame Nkruma", "Kwame Nkurumah", "Kwame Nkrumaha"],
-    answer: "Kwame Nkrumah",
-    difficulty: "hard"
+    question: "Which organ pumps blood around the human body?",
+    options: ["Lungs", "Brain", "Heart", "Kidney"],
+    answer: "Heart"
   },
   {
-    question: "Which is NOT correct?",
-    options: [
-      "Accra is capital of Ghana",
-      "Kumasi is in Ashanti",
-      "Tamale is in Northern Region",
-      "Cape Coast is capital of Ghana"
-    ],
-    answer: "Cape Coast is capital of Ghana",
-    difficulty: "medium"
+    question: "What gas do plants absorb from the atmosphere?",
+    options: ["Oxygen", "Carbon dioxide", "Hydrogen", "Nitrogen"],
+    answer: "Carbon dioxide"
   },
   {
-    question: "Which statement is TRUE?",
-    options: [
-      "Ghana became republic before independence",
-      "Ghana gained independence before becoming republic",
-      "Ghana never became a republic",
-      "Ghana is still a colony"
-    ],
-    answer: "Ghana gained independence before becoming republic",
-    difficulty: "hard"
+    question: "What is 12 × 8?",
+    options: ["86", "92", "96", "108"],
+    answer: "96"
   },
   {
-    question: "Which one looks correct but is WRONG?",
-    options: [
-      "Ghana gained independence in 1957",
-      "Ghana became republic in 1960",
-      "Nkrumah was first president",
-      "Rawlings led independence"
-    ],
-    answer: "Rawlings led independence",
-    difficulty: "hard"
+    question: "What is the square root of 81?",
+    options: ["7", "8", "9", "10"],
+    answer: "9"
+  },
+  {
+    question: "Which computer component is often called the brain of the computer?",
+    options: ["Monitor", "CPU", "Keyboard", "Mouse"],
+    answer: "CPU"
+  },
+  {
+    question: "What does WWW stand for?",
+    options: ["World Wide Web", "World Web Window", "Wide World Wire", "Web World Work"],
+    answer: "World Wide Web"
+  },
+  {
+    question: "Which language is commonly used for web page structure?",
+    options: ["Python", "HTML", "C++", "Java"],
+    answer: "HTML"
+  },
+  {
+    question: "How many continents are there?",
+    options: ["5", "6", "7", "8"],
+    answer: "7"
+  },
+  {
+    question: "Which country is famous for the Eiffel Tower?",
+    options: ["Italy", "France", "Germany", "Spain"],
+    answer: "France"
+  },
+  {
+    question: "What is the largest land animal?",
+    options: ["Lion", "Giraffe", "African elephant", "Rhinoceros"],
+    answer: "African elephant"
+  },
+  {
+    question: "Which instrument is used to measure temperature?",
+    options: ["Barometer", "Thermometer", "Speedometer", "Compass"],
+    answer: "Thermometer"
+  },
+  {
+    question: "What is the process by which plants make food?",
+    options: ["Respiration", "Photosynthesis", "Digestion", "Evaporation"],
+    answer: "Photosynthesis"
+  },
+  {
+    question: "Which Ghanaian festival is celebrated by the people of the Ga community?",
+    options: ["Homowo", "Hogbetsotso", "Aboakyir", "Odwira"],
+    answer: "Homowo"
+  },
+  {
+    question: "What is the highest court in Ghana?",
+    options: ["High Court", "Circuit Court", "Supreme Court", "District Court"],
+    answer: "Supreme Court"
+  },
+  {
+    question: "Which Ghanaian city is famous for Cape Coast Castle?",
+    options: ["Koforidua", "Cape Coast", "Bolgatanga", "Wa"],
+    answer: "Cape Coast"
+  },
+  {
+    question: "What does AI stand for?",
+    options: ["Automated Internet", "Artificial Intelligence", "Advanced Information", "Automatic Interface"],
+    answer: "Artificial Intelligence"
+  },
+  {
+    question: "Which device is used to connect a computer to a network wirelessly?",
+    options: ["Printer", "Wi-Fi adapter", "Scanner", "Projector"],
+    answer: "Wi-Fi adapter"
   }
-
 ];
+// ========================================
+// SHUFFLE QUESTIONS
+// ========================================
 
-// ================= SHUFFLE =================
-shuffleArray(questions);
-
-// 🔥 preload extra AI questions
-for (let i = 0; i < 5; i++) {
-  fetch("http://localhost:3000/ai-question")
-    .then(res => res.json())
-    .then(q => questions.push(q));
-}
 function shuffleArray(array) {
-  for (let i = array.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [array[i], array[j]] = [array[j], array[i]];
-  }
-}
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
 
-// ================= TIMER =================
-function startTimer() {
-  clearInterval(timer);
-  timeLeft = 10;
-  answered = false;
-
-  document.getElementById("timer").innerText =
-    "Time left: " + timeLeft + "s";
-
-  timer = setInterval(() => {
-    timeLeft--;
-
-    document.getElementById("timer").innerText =
-      "Time left: " + timeLeft + "s";
-
-    if (timeLeft <= 0) {
-      clearInterval(timer);
-
-      if (!answered) {
-        answered = true;
-        alert("⏰ Time up! ₵4 lost");
-
-        current++;
-        loadQuestion();
-      }
+        [array[i], array[j]] = [array[j], array[i]];
     }
-  }, 1000);
+
+    return array;
 }
 
-// ================= LOAD QUESTION =================
+const quizQuestions = shuffleArray([...questions]);
+
+// ========================================
+// ELEMENTS
+// ========================================
+
+const questionElement = document.getElementById("question");
+const optionsElement = document.getElementById("options");
+const timerElement = document.getElementById("timer");
+const balanceElement = document.getElementById("balance");
+
+// Use the existing balance display for educational points.
+if (balanceElement) {
+    balanceElement.textContent = "Points: 0";
+}
+
+// Feedback area
+const feedbackElement = document.createElement("p");
+feedbackElement.id = "quizFeedback";
+feedbackElement.style.marginTop = "18px";
+feedbackElement.style.fontWeight = "bold";
+
+if (optionsElement) {
+    optionsElement.after(feedbackElement);
+}
+
+// ========================================
+// UPDATE SCORE
+// ========================================
+
+function updateScore() {
+    if (balanceElement) {
+        balanceElement.textContent = "Points: " + score;
+    }
+}
+
+// ========================================
+// TIMER
+// ========================================
+
+function startTimer() {
+
+    clearInterval(timer);
+
+    timeLeft = 10;
+    answered = false;
+
+    timerElement.textContent = "Time left: 10s";
+
+    timer = setInterval(() => {
+
+        timeLeft--;
+
+        timerElement.textContent =
+            "Time left: " + timeLeft + "s";
+
+        if (timeLeft <= 0) {
+
+            clearInterval(timer);
+
+            if (!answered) {
+
+                answered = true;
+
+                feedbackElement.textContent =
+                    "⏰ Time is up!";
+
+                feedbackElement.style.color = "#fbbf24";
+
+                disableOptions();
+
+                current++;
+
+                setTimeout(loadQuestion, 1000);
+            }
+        }
+
+    }, 1000);
+}
+
+// ========================================
+// DISABLE ANSWER BUTTONS
+// ========================================
+
+function disableOptions() {
+
+    const buttons = optionsElement.querySelectorAll("button");
+
+    buttons.forEach(button => {
+        button.disabled = true;
+        button.style.opacity = "0.6";
+        button.style.cursor = "not-allowed";
+    });
+}
+
+// ========================================
+// LOAD QUESTION
+// ========================================
+
 function loadQuestion() {
- if (current >= questions.length) {
 
-  // 🔥 LOAD NEW AI QUESTION
-  fetch("https://horlatokens.onrender.com:3000/ai-question")
-    .then(res => res.json())
-    .then(q => {
+    clearInterval(timer);
 
-      // ✅ ADD TO QUESTIONS ARRAY
-      questions.push(q);
+    if (current >= quizQuestions.length) {
 
-      loadQuestion(); // reload with new question
+        timerElement.textContent = "Quiz completed!";
+
+        questionElement.textContent =
+            "🎉 Congratulations! You completed the quiz.";
+
+        optionsElement.replaceChildren();
+
+        feedbackElement.textContent =
+            "Your final score: " + score +
+            " out of " + quizQuestions.length;
+
+        feedbackElement.style.color = "#4ade80";
+
+        const restartButton = document.createElement("button");
+
+        restartButton.textContent = "Play Again";
+
+        restartButton.onclick = restartQuiz;
+
+        optionsElement.appendChild(restartButton);
+
+        return;
+    }
+
+    const q = quizQuestions[current];
+
+    questionElement.textContent =
+        (current + 1) + ". " + q.question;
+
+    optionsElement.replaceChildren();
+
+    feedbackElement.textContent = "";
+
+    const shuffledOptions = shuffleArray([...q.options]);
+
+    shuffledOptions.forEach(option => {
+
+        const button = document.createElement("button");
+
+        button.textContent = option;
+
+        button.type = "button";
+
+        button.addEventListener("click", () => {
+            checkAnswer(option);
+        });
+
+        optionsElement.appendChild(button);
+
     });
 
-  return;
-    shuffleArray(questions);
-  }
-
-  let q = questions[current];
-  document.getElementById("question").innerText = q.question;
-
-  let optionsHTML = "";
-  let shuffledOptions = [...q.options];
-  shuffleArray(shuffledOptions);
-
-  shuffledOptions.forEach(opt => {
-    optionsHTML += `<button onclick="check('${opt}')">${opt}</button>`;
-  });
-
-  document.getElementById("options").innerHTML = optionsHTML;
-
-  startTimer(); // ✅ FIX: timer must start here
+    startTimer();
 }
 
-// ================= CHECK ANSWER =================
-function check(ans) {
-  if (answered) return;
+// ========================================
+// CHECK ANSWER
+// ========================================
 
-  answered = true;
-  clearInterval(timer);
+function checkAnswer(selectedAnswer) {
 
-  const user = firebase.auth().currentUser;
+    if (answered) return;
 
-  // 1️⃣ STAKE ₵4
-  fetch("https://horlatokens.onrender.com/stake", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      userId: user.uid
-    })
-  })
-  .then(res => res.json())
-  .then(stakeData => {
+    answered = true;
 
-    if (stakeData.error) {
-      alert(stakeData.error);
-      return;
-    }
+    clearInterval(timer);
 
-    balance = stakeData.balance;
-    document.getElementById("balance").innerText =
-      "Balance: ₵" + balance;
+    const q = quizQuestions[current];
 
-    const q = questions[current];
+    if (selectedAnswer === q.answer) {
 
-    if (ans === q.answer) {
+        score++;
 
-      let reward = getReward(q.difficulty);
+        updateScore();
 
-      fetch("https://horlatokens.onrender.com/reward", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          userId: user.uid,
-          amount: reward
-        })
-      })
-      .then(res => res.json())
-      .then(data => {
-        balance = data.balance;
+        feedbackElement.textContent =
+            "✅ Correct answer! Well done.";
 
-        document.getElementById("balance").innerText =
-          "Balance: ₵" + balance;
-
-        alert("✅ Correct! +₵" + reward);
-
-        loadTransactions(); // ✅ update history
-      });
+        feedbackElement.style.color = "#4ade80";
 
     } else {
-      alert("❌ Wrong! ₵4 lost");
+
+        feedbackElement.textContent =
+            "❌ Incorrect. Correct answer: " + q.answer;
+
+        feedbackElement.style.color = "#f87171";
     }
+
+    disableOptions();
 
     current++;
+
+    setTimeout(loadQuestion, 1400);
+}
+
+// ========================================
+// RESTART QUIZ
+// ========================================
+
+function restartQuiz() {
+
+    clearInterval(timer);
+
+    current = 0;
+    score = 0;
+    answered = false;
+
+    shuffleArray(quizQuestions);
+
+    updateScore();
+
     loadQuestion();
-  })
-  .catch(err => {
-    console.error(err);
-    alert("Error processing question");
-  });
 }
 
-// ================= AUTH =================
+// ========================================
+// FIREBASE AUTHENTICATION
+// ========================================
+
 firebase.auth().onAuthStateChanged(user => {
-  if (user) {
 
-    fetch(`https://horlatokens.onrender.com:/balance/${user.uid}`)
-      .then(res => res.json())
-      .then(data => {
-        balance = data.balance || 0;
-        document.getElementById("balance").innerText =
-          "Balance: ₵" + balance;
-      });
+    if (user) {
 
-    loadTransactions(); // ✅ load history on login
+        loadQuestion();
 
-  } else {
-    setTimeout(() => {
-      if (!firebase.auth().currentUser) {
-        window.location.href = "login.html";
-      }
-    }, 1500);
-  }
-});
-
-// ================= WITHDRAW =================
-function withdraw() {
-  const phone = prompt("Enter your Mobile Money number:");
-  const name = prompt("Enter your full name:");
-  const networkInput = prompt("Enter network (MTN / VOD / ATL)");
-
-  let network = "";
-
-  if (networkInput === "MTN") network = "MTN";
-  else if (networkInput === "VOD") network = "VOD";
-  else if (networkInput === "ATL") network = "ATL";
-  else {
-    alert("Invalid network");
-    return;
-  }
-
-  const user = firebase.auth().currentUser;
-
-  fetch("https://horlatokens.onrender.com/withdraw", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      userId: user.uid,
-      phone,
-      name,
-      network
-    })
-  })
-  .then(res => res.json())
-  .then(data => {
-    if (data.error) {
-      alert(data.error);
     } else {
-      alert("💸 Payment sent!");
-      balance = 0;
-      document.getElementById("balance").innerText = "Balance: ₵0";
 
-      loadTransactions(); // ✅ update history
+        clearInterval(timer);
+
+        window.location.href = "login.html";
     }
-  })
-  .catch(err => {
-    alert("Error sending money");
-    console.error(err);
-  });
-}
 
-// ================= DEPOSIT =================
-function deposit() {
-  const amount = prompt("Enter amount to deposit (minimum ₵20)");
-
-  if (!amount || amount < 20) {
-    alert("Minimum deposit is ₵20");
-    return;
-  }
-
-  const user = firebase.auth().currentUser;
-
-  const handler = PaystackPop.setup({
-    key: "pk_live_a1da81eb4a3cfc3d99acf0ae5c7dd954a6199ae7", // 🔥 YOUR PUBLIC KEY
-    email: user.email || "user@email.com",
-    amount: amount * 100,
-    currency: "GHS",
-
-    callback: function(response) {
-
-      fetch("https://horlatokens.onrender.com/verify-payment", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          reference: response.reference,
-          userId: user.uid
-        })
-      })
-      .then(res => res.json())
-      .then(data => {
-        if (data.success) {
-          alert("Deposit successful!");
-
-          fetch(`https://horlatokens.onrender.com/balance/${user.uid}`)
-            .then(res => res.json())
-            .then(data => {
-              balance = data.balance;
-              document.getElementById("balance").innerText =
-                "Balance: ₵" + balance;
-            });
-
-          loadTransactions(); // ✅ update history
-
-        } else {
-          alert("Verification failed");
-        }
-      });
-    },
-
-    onClose: function() {
-      alert("Transaction cancelled");
-    }
-  });
-
-  handler.openIframe();
-}
-
-// ================= TRANSACTIONS =================
-function loadTransactions() {
-  const user = firebase.auth().currentUser;
-  if (!user) return;
-
-  fetch("https://horlatokens.onrender.com/transactions/" + user.uid)
-    .then(res => res.json())
-    .then(data => {
-
-      let html = "";
-
-      if (data.length === 0) {
-        html = "<p>No transactions yet</p>";
-      } else {
-        data.forEach(t => {
-
-          let color = t.status === "success" ? "green" : "red";
-
-          html += `
-            <div style="border:1px solid #ccc; padding:10px; margin:5px;">
-              <strong style="color:${color}">
-                ${t.type.toUpperCase()}
-              </strong><br>
-              Amount: ₵${t.amount}<br>
-              Status: ${t.status}<br>
-              ${t.phone ? "Phone: " + t.phone + "<br>" : ""}
-              Date: ${new Date(t.createdAt).toLocaleString()}
-            </div>
-          `;
-        });
-      }
-
-      document.getElementById("transactions").innerHTML = html;
-    });
-}
-
-// ================= START =================
-shuffleArray(questions);
-loadQuestion();
+});
