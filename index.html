@@ -2,1033 +2,244 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0f172a">
-
-<title>Ghana Quiz Earn | Learn, Play and Improve</title>
-
-<meta name="description" content="Discover Ghana Quiz Earn, an interactive educational quiz platform for general knowledge, technology, science and more.">
-
-<meta name="monetag" content="a9d10824ed7ee564d0a3d9b9c51c00e0">
-
-<!-- AdSense: keep only if your website is approved -->
-<script async
-src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1849701324178459"
-crossorigin="anonymous"></script>
-
-<style>
-:root {
-    --bg: #0f172a;
-    --card: #1e293b;
-    --green: #22c55e;
-    --blue: #2563eb;
-    --text: #f8fafc;
-    --muted: #cbd5e1;
-    --border: rgba(255,255,255,.09);
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    overflow-x: hidden;
-    line-height: 1.7;
-}
-
-a {
-    text-decoration: none;
-}
-
-/* NAVIGATION */
-
-.navbar {
-    width: 100%;
-    padding: 17px 6%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #111c30;
-    border-bottom: 1px solid var(--border);
-    position: relative;
-    z-index: 5;
-}
-
-.logo {
-    color: var(--green);
-    font-size: 19px;
-    font-weight: 800;
-}
-
-.nav-links {
-    display: flex;
-    gap: 20px;
-}
-
-.nav-links a {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.nav-links a:hover {
-    color: var(--green);
-}
-
-/* HERO */
-
-.hero {
-    min-height: 620px;
-    padding: 75px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    background:
-      radial-gradient(circle at top, rgba(34,197,94,.13), transparent 45%),
-      linear-gradient(135deg,#0f172a,#1e293b,#0f172a);
-}
-
-.hero-content {
-    max-width: 750px;
-}
-
-.hero-avatar {
-    width: 155px;
-    height: 155px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 4px solid var(--green);
-    box-shadow: 0 0 35px rgba(34,197,94,.25);
-}
-
-.hero h1 {
-    font-size: clamp(34px, 6vw, 58px);
-    margin-top: 20px;
-    line-height: 1.2;
-    color: var(--green);
-}
-
-.hero p {
-    font-size: 17px;
-    color: var(--muted);
-    margin-top: 14px;
-}
-
-.founder-label {
-    display: inline-block;
-    margin-top: 17px;
-    padding: 7px 17px;
-    background: rgba(37,99,235,.2);
-    border: 1px solid rgba(59,130,246,.4);
-    border-radius: 50px;
-    font-size: 13px;
-    color: #bfdbfe;
-}
-
-.hero-buttons {
-    margin-top: 30px;
-}
-
-.btn {
-    display: inline-block;
-    padding: 13px 28px;
-    border-radius: 12px;
-    margin: 5px;
-    font-weight: bold;
-    transition: .25s;
-}
-
-.btn:hover {
-    transform: translateY(-3px);
-}
-
-.signup {
-    background: var(--green);
-    color: #052e16;
-}
-
-.login {
-    background: var(--blue);
-    color: white;
-}
-
-/* INTRO */
-
-.intro {
-    max-width: 850px;
-    margin: 35px auto;
-    padding: 20px;
-    text-align: center;
-}
-
-.intro h2 {
-    color: var(--green);
-    margin-bottom: 12px;
-}
-
-.intro p {
-    color: var(--muted);
-}
-
-/* STATISTICS */
-
-.stats {
-    max-width: 1000px;
-    margin: 25px auto;
-    padding: 15px;
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 17px;
-}
-
-.stat {
-    background: var(--card);
-    border: 1px solid var(--border);
-    padding: 23px 12px;
-    border-radius: 17px;
-    text-align: center;
-}
-
-.stat h2 {
-    font-size: 29px;
-    color: var(--green);
-}
-
-.stat p {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-/* ADVERTISEMENT */
-
-.ad-container {
-    width: 94%;
-    max-width: 728px;
-    min-height: 90px;
-    margin: 30px auto;
-    padding: 12px;
-    text-align: center;
-    border: 1px dashed #475569;
-    border-radius: 10px;
-}
-
-.ad-label {
-    display: block;
-    color: #94a3b8;
-    font-size: 10px;
-    letter-spacing: 1px;
-    margin-bottom: 7px;
-}
-
-/* CONTENT CARDS */
-
-.content-card {
-    max-width: 950px;
-    width: 92%;
-    margin: 25px auto;
-    padding: 28px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    box-shadow: 0 10px 30px rgba(0,0,0,.13);
-}
-
-.content-card h2 {
-    color: var(--green);
-    font-size: 23px;
-    margin-bottom: 17px;
-}
-
-.content-card h3 {
-    color: #7dd3fc;
-    font-size: 16px;
-    margin-top: 23px;
-    margin-bottom: 8px;
-}
-
-.content-card p {
-    color: var(--muted);
-    font-size: 14px;
-    margin-bottom: 12px;
-}
-
-.content-card ul,
-.content-card ol {
-    padding-left: 22px;
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.content-card li {
-    margin-bottom: 7px;
-}
-
-.content-card a {
-    color: #7dd3fc;
-}
-
-/* FOUNDER */
-
-.founder {
-    max-width: 600px;
-    width: 92%;
-    margin: 45px auto;
-    padding: 30px;
-    text-align: center;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-}
-
-.founder-img {
-    width: 125px;
-    height: 125px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 4px solid var(--green);
-}
-
-.founder h2 {
-    margin-top: 13px;
-}
-
-.founder p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.contact {
-    margin-top: 20px;
-}
-
-.contact a {
-    display: inline-block;
-    padding: 10px 21px;
-    margin: 5px;
-    color: white;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.whatsapp {
-    background: #16a34a;
-}
-
-.email {
-    background: var(--blue);
-}
-
-/* FOOTER */
-
-footer {
-    margin-top: 50px;
-    padding: 35px 20px;
-    background: #080f1d;
-    border-top: 1px solid var(--border);
-    text-align: center;
-}
-
-.footer-links {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 18px;
-    margin: 15px 0;
-}
-
-.footer-links a {
-    color: #94a3b8;
-    font-size: 13px;
-}
-
-.footer-links a:hover {
-    color: var(--green);
-}
-
-footer p {
-    color: #64748b;
-    font-size: 12px;
-}
-
-/* MOBILE */
-
-@media(max-width: 650px) {
-    .navbar {
-        padding: 15px;
-    }
-
-    .nav-links {
-        display: none;
-    }
-
-    .hero {
-        min-height: 540px;
-        padding: 55px 18px;
-    }
-
-    .hero-avatar {
-        width: 125px;
-        height: 125px;
-    }
-
-    .hero p {
-        font-size: 15px;
-    }
-
-    .btn {
-        display: block;
-        width: 100%;
-        margin: 10px 0;
-    }
-
-    .stats {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
-
-    .content-card {
-        padding: 21px 17px;
-    }
-
-    .content-card h2 {
-        font-size: 20px;
-    }
-
-    .founder {
-        padding: 23px 15px;
-    }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10172a">
+  <meta name="description" content="QuizLearn - Learn, practise and improve with interactive educational quizzes.">
+  <title>QuizLearn | Learn Beyond Limits</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
-
 <header class="navbar">
-    <div class="logo">🇬🇭 GHANA QUIZ EARN</div>
+  <a href="index.html" class="brand">
+    <span class="brand-icon">Q</span>
+    QuizLearn
+  </a>
 
-    <nav class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#privacy">Privacy</a>
-        <a href="#terms">Terms</a>
-    </nav>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#subjects">Subjects</a>
+    <a href="#pricing">Packages</a>
+    <a href="#about">About</a>
+  </nav>
+
+  <div class="nav-actions">
+    <a href="login.html" class="login-link">Log in</a>
+    <a href="signup.html" class="btn btn-small">Get Started</a>
+  </div>
 </header>
 
-<!-- TOP ADVERTISEMENT -->
+<main>
 
-<div class="ad-container">
-    <span class="ad-label">ADVERTISEMENT</span>
-    <!-- Place approved banner ad code here -->
-    <script>(function(s){s.dataset.zone='12458271',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-</div>
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">YOUR LEARNING JOURNEY STARTS HERE</span>
 
-<!-- HERO -->
+    <h1>Learn smarter.<br>
+      <span>Challenge yourself.</span>
+    </h1>
 
-<section class="hero" id="home">
-    <div class="hero-content">
-
-        <img
-            src="mc.obedient.jpg"
-            class="hero-avatar"
-            alt="Ghana Quiz Earn founder"
-        >
-
-        <h1>🇬🇭 Ghana Quiz Earn</h1>
-
-        <p>
-            Learn • Play • Improve
-            <br>
-            Discover knowledge through exciting educational quizzes.
-        </p>
-
-        <div class="founder-label">
-            Founded by Mc.Obedient
-        </div>
-
-        <div class="hero-buttons">
-            <a class="btn signup" href="signup.html">
-                Create Account
-            </a>
-
-            <a class="btn login" href="login.html">
-                Login
-            </a>
-        </div>
-
-    </div>
-</section>
-
-<!-- INTRODUCTION -->
-
-<section class="intro">
-    <h2>Welcome to Ghana Quiz Earn</h2>
     <p>
-        Your online destination for interactive learning,
-        knowledge challenges and educational entertainment.
-        Test what you know, discover new things and improve
-        your knowledge one question at a time.
+      Improve your knowledge through interactive quizzes,
+      exciting challenges and personalised learning progress.
     </p>
-</section>
 
-<!-- PLATFORM STATISTICS -->
-
-<section class="stats">
-
-    <div class="stat">
-        <h2>100+</h2>
-        <p>Quiz Questions</p>
+    <div class="hero-actions">
+      <a href="signup.html" class="btn">Create Free Account</a>
+      <a href="#features" class="btn btn-outline">Explore Platform</a>
     </div>
 
-    <div class="stat">
-        <h2>24/7</h2>
-        <p>Online Access</p>
+    <div class="hero-note">
+      <span>✓</span> Educational quizzes
+      <span>✓</span> Track your progress
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="floating-card top-card">
+      <span class="small-icon">🏆</span>
+      <div>
+        <strong>Keep improving</strong>
+        <small>Every question counts</small>
+      </div>
     </div>
 
-    <div class="stat">
-        <h2>Free</h2>
-        <p>Educational Participation</p>
+    <div class="quiz-preview">
+      <div class="preview-top">
+        <span>QUIZ PREVIEW</span>
+        <span class="live-dot">● Practice</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-value"></div>
+      </div>
+
+      <h3>Which planet is known as the Red Planet?</h3>
+
+      <div class="answer">Earth</div>
+      <div class="answer selected">Mars <span>✓</span></div>
+      <div class="answer">Jupiter</div>
+      <div class="answer">Venus</div>
+
+      <div class="preview-bottom">
+        <span>Question 2 of 10</span>
+        <span>Practice mode</span>
+      </div>
     </div>
 
-</section>
-
-<!-- MIDDLE ADVERTISEMENT -->
-
-<div class="ad-container">
-    <span class="ad-label">ADVERTISEMENT</span>
-    <!-- Place approved banner ad code here -->
-</div>
-
-<!-- HOW IT WORKS -->
-
-<section class="content-card">
-    <h2>💡 How It Works</h2>
-
-    <ol>
-        <li>Create your account.</li>
-        <li>Sign in to your personal dashboard.</li>
-        <li>Choose an available educational quiz.</li>
-        <li>Read each question carefully.</li>
-        <li>Select the answer you believe is correct.</li>
-        <li>Receive feedback and earn educational points.</li>
-        <li>Track your performance and improve your knowledge.</li>
-    </ol>
-
-    <p>
-        Quiz points are for educational performance and
-        do not represent money or withdrawable balances.
-    </p>
-</section>
-
-<!-- ABOUT US -->
-
-<section class="content-card" id="about">
-
-    <h2>About Us</h2>
-
-    <p>
-        Ghana Quiz Earn is an educational quiz platform
-        created to make learning more exciting, interactive
-        and accessible.
-    </p>
-
-    <p>
-        We believe learning should not be limited to
-        classrooms or textbooks. It can happen anywhere,
-        at any time, through engaging questions and
-        interactive experiences.
-    </p>
-
-    <h3>Who We Are</h3>
-
-    <p>
-        We are an online educational platform designed
-        for individuals who enjoy testing their knowledge
-        and discovering new information.
-    </p>
-
-    <p>Our quizzes cover different subjects, including:</p>
-
-    <ul>
-        <li>General Knowledge</li>
-        <li>Ghanaian History and Culture</li>
-        <li>Science and Technology</li>
-        <li>Mathematics</li>
-        <li>Computer Studies</li>
-        <li>Geography</li>
-        <li>Sports and Current Affairs</li>
-        <li>Education and Literature</li>
-    </ul>
-
-    <h3>Our Mission</h3>
-
-    <p>
-        Our mission is to promote accessible digital
-        learning by providing an engaging environment
-        where users can test their knowledge, improve
-        their understanding and develop confidence.
-    </p>
-
-    <ul>
-        <li>Make learning enjoyable and interactive.</li>
-        <li>Encourage curiosity and independent thinking.</li>
-        <li>Promote digital education in Ghana and beyond.</li>
-        <li>Provide educational challenges at different levels.</li>
-        <li>Build a positive learning community.</li>
-    </ul>
-
-    <h3>Our Vision</h3>
-
-    <p>
-        Our vision is to become a trusted educational
-        quiz platform that inspires people to embrace
-        learning and use technology positively.
-    </p>
-
-    <h3>Points and Achievements</h3>
-
-    <p>
-        Our platform may use points, scores, badges and
-        leaderboards to recognise quiz performance.
-        These points are intended for educational
-        engagement and are not cash or financial rewards.
-    </p>
-
-    <h3>Our Commitment</h3>
-
-    <p>
-        We are committed to learning, transparency,
-        fairness, responsible data handling and
-        providing a positive online environment.
-    </p>
-
-    <h3>Contact Us</h3>
-
-    <p>
-        Website:
-        <a href="https://horlatokens.qzz.io">
-            horlatokens.qzz.io
-        </a>
-    </p>
-
-    <p>
-        Support:
-        <a href="mailto:horlali1957@gmail.com">
-        </a>
-    </p>
-
-    <p>
-        Thank you for being part of Ghana Quiz Earn.
-        Keep learning, keep improving and keep challenging yourself!
-    </p>
-
-</section>
-
-<!-- PRIVACY POLICY -->
-
-<section class="content-card" id="privacy">
-
-    <h2>🔒 Privacy Policy</h2>
-
-    <p><strong>Last Updated: 9 December 2026</strong></p>
-
-    <h3>1. Introduction</h3>
-
-    <p>
-        Ghana Quiz Earn ("we", "our", "us" or "the Platform")
-        respects the privacy of its visitors and registered
-        users. This policy explains how information may be
-        collected, used, stored, protected and shared when
-        you use our website.
-    </p>
-
-    <h3>2. Information We May Collect</h3>
-
-    <p>Depending on the features you use, we may collect:</p>
-
-    <ul>
-        <li>Your name or chosen username.</li>
-        <li>Your email address.</li>
-        <li>Your account identification number.</li>
-        <li>Authentication information.</li>
-        <li>Quiz answers, scores and points.</li>
-        <li>Questions attempted and completion records.</li>
-        <li>Browser and device information.</li>
-        <li>IP address and website usage information.</li>
-        <li>Messages sent to our support team.</li>
-    </ul>
-
-    <h3>3. How We Use Information</h3>
-
-    <p>Information may be used to:</p>
-
-    <ul>
-        <li>Create and manage user accounts.</li>
-        <li>Provide access to educational quizzes.</li>
-        <li>Record quiz scores and performance.</li>
-        <li>Improve website functionality.</li>
-        <li>Detect suspicious or unauthorised activity.</li>
-        <li>Respond to user questions and complaints.</li>
-        <li>Maintain website security.</li>
-        <li>Meet applicable legal obligations.</li>
-    </ul>
-
-    <h3>4. Cookies and Similar Technologies</h3>
-
-    <p>
-        Our website or third-party services may use cookies
-        to maintain login sessions, remember preferences,
-        understand website traffic and improve performance.
-    </p>
-
-    <p>
-        You can manage cookies through your browser settings.
-        Disabling some cookies may affect certain website features.
-    </p>
-
-    <h3>5. Advertising and Third-Party Services</h3>
-
-    <p>
-        We may use third-party services for hosting,
-        authentication, analytics, security and advertising.
-        These providers may process information under their
-        own privacy policies.
-    </p>
-
-    <p>
-        We do not control the privacy practices of independent
-        third-party websites. Users should review their policies.
-    </p>
-
-    <h3>6. Information Sharing</h3>
-
-    <p>
-        We do not intend to sell users' personal information.
-        Information may be shared with service providers,
-        where required by law, to protect website security
-        or with the user's permission.
-    </p>
-
-    <h3>7. Data Security</h3>
-
-    <p>
-        We aim to use reasonable security measures to protect
-        information against unauthorised access, loss, misuse
-        or disclosure.
-    </p>
-
-    <p>
-        However, no internet-based system can guarantee
-        absolute security. Users should protect their passwords
-        and avoid sharing account credentials.
-    </p>
-
-    <h3>8. Data Retention</h3>
-
-    <p>
-        Information may be retained for as long as reasonably
-        necessary to operate the Platform, maintain records,
-        resolve disputes, protect security and meet legal
-        requirements.
-    </p>
-
-    <h3>9. Children's Privacy</h3>
-
-    <p>
-        We do not knowingly request unnecessary personal
-        information from children. Where parental or guardian
-        consent is required by law, it must be obtained.
-    </p>
-
-    <h3>10. Your Privacy Rights</h3>
-
-    <p>
-        Subject to applicable law, you may request access to,
-        correction of or deletion of your personal information.
-        You may also have rights to object to certain processing
-        or withdraw consent where applicable.
-    </p>
-
-    <h3>11. External Links</h3>
-
-    <p>
-        Our website may contain links to external websites.
-        We are not responsible for their content, security
-        or privacy practices.
-    </p>
-
-    <h3>12. International Data Processing</h3>
-
-    <p>
-        Some third-party providers may process information
-        outside Ghana. We aim to use arrangements that meet
-        applicable data protection requirements.
-    </p>
-
-    <h3>13. Policy Updates</h3>
-
-    <p>
-        We may update this Privacy Policy when our services,
-        technology or legal obligations change. Updated
-        versions will be published on this page.
-    </p>
-
-    <h3>14. Privacy Contact</h3>
-
-    <p>
-        Website: horlatokens.qzz.io
-    </p>
-
-    <p>
-        Email:
-        <a href="mailto:horlali1957@gmail.com">
-            YOUR_PRIVACY_EMAIL
-        </a>
-    </p>
-
-</section>
-
-<!-- TERMS AND CONDITIONS -->
-
-<section class="content-card" id="terms">
-
-    <h2>📜 Terms and Conditions</h2>
-
-    <p><strong>Last Updated: 9 December 2026</strong></p>
-
-    <h3>1. Introduction</h3>
-
-    <p>
-        These Terms and Conditions govern your access to
-        and use of Ghana Quiz Earn, including its educational
-        quizzes, accounts, points and other available features.
-    </p>
-
-    <p>
-        By using the Platform, you agree to follow these terms.
-    </p>
-
-    <h3>2. About the Platform</h3>
-
-    <p>
-        Ghana Quiz Earn is an educational quiz platform
-        designed to encourage learning through interactive
-        questions and challenges.
-    </p>
-
-    <h3>3. Eligibility</h3>
-
-    <p>
-        Users must provide accurate registration information
-        and meet applicable age requirements. Parental or
-        guardian consent must be obtained where required by law.
-    </p>
-
-    <h3>4. User Accounts</h3>
-
-    <ul>
-        <li>Provide accurate account information.</li>
-        <li>Keep your login details confidential.</li>
-        <li>Do not access another person's account.</li>
-        <li>Report suspected unauthorised access.</li>
-        <li>Do not use accounts for fraudulent purposes.</li>
-    </ul>
-
-    <h3>5. Quiz Participation</h3>
-
-    <p>Users are expected to:</p>
-
-    <ul>
-        <li>Read questions carefully.</li>
-        <li>Submit their own answers.</li>
-        <li>Avoid manipulating quiz results.</li>
-        <li>Avoid exploiting technical errors.</li>
-        <li>Respect other users.</li>
-    </ul>
-
-    <h3>6. Points and Scores</h3>
-
-    <p>
-        The Platform may award points for correct answers
-        and educational achievements.
-    </p>
-
-    <p>
-        Points measure quiz performance. They are not
-        Ghanaian cedis, cash, stored monetary value or
-        an investment. They cannot be withdrawn or
-        exchanged for money.
-    </p>
-
-    <h3>7. Fair Use</h3>
-
-    <p>Users must not:</p>
-
-    <ul>
-        <li>Use automated tools to manipulate scores.</li>
-        <li>Exploit bugs to obtain unfair advantages.</li>
-        <li>Attempt unauthorised account access.</li>
-        <li>Interfere with website servers.</li>
-        <li>Upload malicious code.</li>
-        <li>Use the Platform for unlawful activities.</li>
-    </ul>
-
-    <h3>8. Advertising</h3>
-
-    <p>
-        The Platform may display advertisements provided
-        by third-party advertising networks. These
-        advertisements may be governed by separate
-        third-party terms and privacy policies.
-    </p>
-
-    <h3>9. Website Availability</h3>
-
-    <p>
-        We aim to maintain a reliable service but cannot
-        guarantee uninterrupted availability. Maintenance,
-        technical issues, network failures and hosting
-        interruptions may affect access.
-    </p>
-
-    <h3>10. Intellectual Property</h3>
-
-    <p>
-        Unless otherwise stated, original website design,
-        branding, logos and written materials belong to
-        Ghana Quiz Earn or their respective rights holders.
-        Protected materials may not be reproduced or
-        commercially exploited without permission.
-    </p>
-
-    <h3>11. Educational Information</h3>
-
-    <p>
-        We make reasonable efforts to provide useful and
-        accurate educational questions. However, we cannot
-        guarantee that all questions and explanations will
-        always be free from errors.
-    </p>
-
-    <h3>12. Account Suspension</h3>
-
-    <p>
-        We may restrict or suspend accounts involved in
-        fraudulent activity, serious misuse, security
-        threats or violations of these terms. Users may
-        contact support to request a review where appropriate.
-    </p>
-
-    <h3>13. Limitation of Liability</h3>
-
-    <p>
-        To the extent permitted by applicable law, we are
-        not responsible for losses caused by circumstances
-        beyond our reasonable control, including network
-        interruptions and third-party service failures.
-        Nothing in these terms excludes liability that
-        cannot legally be excluded.
-    </p>
-
-    <h3>14. Privacy</h3>
-
-    <p>
-        Your use of the Platform is also governed by
-        our Privacy Policy. Please review it to understand
-        how information may be handled.
-    </p>
-
-    <h3>15. Changes to These Terms</h3>
-
-    <p>
-        We may revise these terms as the Platform develops.
-        Updated terms will be published on this page with
-        a revised date.
-    </p>
-
-    <h3>16. Governing Law</h3>
-
-    <p>
-        These terms are intended to operate consistently
-        with the laws of Ghana and other applicable
-        legal requirements.
-    </p>
-
-    <h3>17. Contact Information</h3>
-
-    <p>
-        Website: horlatokens.qzz.io
-    </p>
-
-    <p>
-        Email:
-        <a href="mailto:horlali1957@gmail.com">
-            YOUR_SUPPORT_EMAIL
-        </a>
-    </p>
-
-</section>
-
-<!-- FOUNDER -->
-
-<section class="founder">
-
-    <img
-        src="mc.obedient.jpg"
-        class="founder-img"
-        alt="Founder profile"
-    >
-
-    <h2>Mc.Obedient</h2>
-
-    <p>Founder of Ghana Quiz Earn</p>
-
-    <div class="contact">
-
-        <!-- Add your public business contact details if appropriate -->
-
-        <a class="email"
-           href="mailto:horlali1957@gmail.com">
-           Contact Support
-        </a>
-
+    <div class="floating-card bottom-card">
+      <span class="small-icon">📚</span>
+      <div>
+        <strong>Learn every day</strong>
+        <small>Build your knowledge</small>
+      </div>
     </div>
-
+  </div>
 </section>
 
-<!-- FOOTER -->
+<section class="trust-strip">
+  <div><strong>01</strong><span>Learn at your pace</span></div>
+  <div><strong>02</strong><span>Practise with quizzes</span></div>
+  <div><strong>03</strong><span>Monitor your progress</span></div>
+</section>
+
+<section class="section" id="features">
+  <div class="section-heading">
+    <span class="eyebrow">WHY QUIZLEARN?</span>
+    <h2>A better way to learn</h2>
+    <p>Everything you need to practise, improve and measure your knowledge.</p>
+  </div>
+
+  <div class="feature-grid">
+    <article class="feature-card">
+      <div class="feature-icon">🧠</div>
+      <h3>Interactive Quizzes</h3>
+      <p>Answer carefully prepared educational questions and learn from your results.</p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon">📈</div>
+      <h3>Progress Tracking</h3>
+      <p>Review your scores, completed quizzes and learning history.</p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon">🏅</div>
+      <h3>Achievements</h3>
+      <p>Unlock learning badges and celebrate your educational milestones.</p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon">🌍</div>
+      <h3>Global Learning</h3>
+      <p>Access educational content from wherever you are.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section subjects-section" id="subjects">
+  <div class="section-heading">
+    <span class="eyebrow">EXPLORE AND PRACTISE</span>
+    <h2>Discover your subjects</h2>
+    <p>Choose a subject and develop your knowledge.</p>
+  </div>
+
+  <div class="subject-grid">
+    <div class="subject-card"><span>💻</span><h3>Technology</h3><p>Computers, AI and digital skills</p></div>
+    <div class="subject-card"><span>🔬</span><h3>Science</h3><p>Discover scientific knowledge</p></div>
+    <div class="subject-card"><span>🌍</span><h3>Geography</h3><p>Explore countries and the world</p></div>
+    <div class="subject-card"><span>📖</span><h3>General Knowledge</h3><p>Test your everyday knowledge</p></div>
+    <div class="subject-card"><span>➗</span><h3>Mathematics</h3><p>Improve your problem-solving skills</p></div>
+    <div class="subject-card"><span>📝</span><h3>English</h3><p>Practise language and grammar</p></div>
+  </div>
+</section>
+
+<section class="pricing-section" id="pricing">
+  <div class="section-heading">
+    <span class="eyebrow">LEARNING ACCESS</span>
+    <h2>Choose your learning package</h2>
+    <p>Clear, fixed fees for educational content. No betting or cash rewards.</p>
+  </div>
+
+  <div class="pricing-grid">
+    <article class="price-card">
+      <span class="package-label">STARTER</span>
+      <h3>Free Access</h3>
+      <p>Explore the platform and try selected practice questions.</p>
+      <ul>
+        <li>Selected practice quizzes</li>
+        <li>Basic score tracking</li>
+        <li>Learning account</li>
+      </ul>
+      <a href="signup.html" class="btn btn-outline full-btn">Get Started</a>
+    </article>
+
+    <article class="price-card featured">
+      <span class="package-label">LEARNING PACKAGE</span>
+      <h3>Full Access</h3>
+      <p>Unlock additional educational quiz collections.</p>
+      <ul>
+        <li>More subject collections</li>
+        <li>Detailed quiz history</li>
+        <li>Learning achievements</li>
+        <li>Progress reports</li>
+      </ul>
+      <button class="btn full-btn" type="button" disabled>
+        Coming Soon
+      </button>
+    </article>
+  </div>
+  <p class="pricing-note">
+    Package prices and payment availability will be published after the payment
+    system and business requirements have been reviewed.
+  </p>
+</section>
+
+<section class="about-section" id="about">
+  <div>
+    <span class="eyebrow">ABOUT QUIZLEARN</span>
+    <h2>Knowledge creates opportunities.</h2>
+    <p>
+      QuizLearn is an educational platform designed to make learning
+      more interactive. Our goal is to help learners practise,
+      develop their knowledge and monitor their progress.
+    </p>
+    <a href="signup.html" class="btn">Join QuizLearn</a>
+  </div>
+  <div class="about-visual">🎓</div>
+</section>
+
+<section class="cta-section">
+  <h2>Ready to challenge your knowledge?</h2>
+  <p>Create an account and begin your learning journey.</p>
+  <a href="signup.html" class="btn cta-button">Create Your Account</a>
+</section>
+
+</main>
 
 <footer>
+  <div class="footer-brand">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">Q</span> QuizLearn
+    </a>
+    <p>Learn. Practise. Improve.</p>
+  </div>
 
-    <div class="logo">🇬🇭 GHANA QUIZ EARN</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms</a>
+    <a href="mailto:YOUR_SUPPORT_EMAIL">Contact</a>
+  </div>
 
-    <div class="footer-links">
-        <a href="#home">Home</a>
-        <a href="#about">About Us</a>
-        <a href="#privacy">Privacy Policy</a>
-        <a href="#terms">Terms & Conditions</a>
-    </div>
-
-    <p>
-        © 2026 Ghana Quiz Earn. All Rights Reserved.
-    </p>
-
-    <p>
-        Learn More. Know More. Achieve More.
-    </p>
-
+  <p class="copyright">
+    © 2026 QuizLearn. All rights reserved.
+  </p>
 </footer>
 
 </body>
