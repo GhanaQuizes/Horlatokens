@@ -377,6 +377,44 @@ footer {
         padding: 15px;
     }
 }
+   
+.leaderboard-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    margin-bottom: 10px;
+    background: #202d42;
+    border: 1px solid #34445e;
+    border-radius: 12px;
+}
+
+.leaderboard-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.leaderboard-rank {
+    font-size: 18px;
+    font-weight: 800;
+    color: #4ade80;
+}
+
+.leaderboard-name {
+    font-weight: 700;
+}
+
+.leaderboard-points {
+    color: #4ade80;
+    font-weight: 800;
+}
+
+.my-rank {
+    border-color: #22c55e;
+}
+ 
 </style>
 </head>
 
@@ -446,6 +484,18 @@ footer {
         <div id="options"></div>
 
     </section>
+    
+<section class="section-card">
+    <h2 class="section-title">🏆 QuizLearn Leaderboard</h2>
+    <p style="color:#94a3b8;font-size:13px;margin-bottom:18px;">
+        Top 10 learners ranked by their highest quiz score.
+    </p>
+
+    <div id="leaderboard">
+        Loading leaderboard...
+    </div>
+</section>
+
 
     <!-- TRANSACTIONS -->
 
