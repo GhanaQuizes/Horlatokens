@@ -1,10 +1,17 @@
 
+"use strict";
+
+// ========================================
+// QUIZLEARN CONFIGURATION
+// ========================================
+
 let current = 0;
 let timer = null;
 let timeLeft = 10;
 let answered = false;
 let score = 0;
 let completed = false;
+let quizQuestions = [];
 
 const QUESTIONS_PER_ROUND = 10;
 const POINTS_PER_CORRECT_ANSWER = 10;
@@ -42,23 +49,15 @@ const questions = [
   { question: "Which planet is the largest in our solar system?", options: ["Earth", "Mars", "Jupiter", "Venus"], answer: "Jupiter" }
 ];
 
-function shuffleArray(array) {
-  const copy = [...array];
-
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-
-  return copy;
-}
-
-let quizQuestions = [];
+// ========================================
+// HTML ELEMENTS
+// ========================================
 
 const questionElement = document.getElementById("question");
 const optionsElement = document.getElementById("options");
 const timerElement = document.getElementById("timer");
 const balanceElement = document.getElementById("balance");
+const leaderboardElement = document.getElementById("leaderboard");
 
 const feedbackElement = document.createElement("p");
 feedbackElement.id = "quizFeedback";
@@ -70,17 +69,42 @@ if (optionsElement) {
   optionsElement.after(feedbackElement);
 }
 
+// ========================================
+// SHUFFLE QUESTIONS
+// ========================================
+
+function shuffleArray(array) {
+  const copy = [...array];
+
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+
+  return copy;
+}
+
+// ========================================
+// SCORE AND PROGRESS
+// ========================================
+
 function updateScore() {
   if (balanceElement) {
     balanceElement.textContent = "Points: " + score;
   }
 
   const progress = document.getElementById("quizProgress");
+
   if (progress) {
+    const displayed = Math.min(current + 1, QUESTIONS_PER_ROUND);
     progress.textContent =
-      `Question ${Math.min(current + 1, QUESTIONS_PER_ROUND)} of ${QUESTIONS_PER_ROUND}`;
+      "Question " + displayed + " of " + QUESTIONS_PER_ROUND;
   }
 }
+
+// ========================================
+// DISABLE ANSWERS
+// ========================================
 
 function disableOptions() {
   if (!optionsElement) return;
@@ -91,6 +115,10 @@ function disableOptions() {
     button.style.cursor = "not-allowed";
   });
 }
+
+// ========================================
+// QUESTION TIMER
+// ========================================
 
 function startTimer() {
   clearInterval(timer);
@@ -111,22 +139,34 @@ function startTimer() {
 
     if (timeLeft <= 0) {
       clearInterval(timer);
+
       if (!answered) {
         answered = true;
+
         feedbackElement.textContent = "Time is up!";
         feedbackElement.style.color = "#fbbf24";
+
         disableOptions();
+
         current++;
+
         setTimeout(loadQuestion, 1200);
       }
     }
   }, 1000);
 }
 
+// ========================================
+// LOAD QUESTION
+// ========================================
+
 function loadQuestion() {
   clearInterval(timer);
 
-  if (!questionElement || !optionsElement || !timerElement) return;
+  if (!questionElement || !optionsElement || !timerElement) {
+    console.error("Quiz HTML elements are missing.");
+    return;
+  }
 
   if (current >= quizQuestions.length) {
     finishQuiz();
@@ -143,6 +183,7 @@ function loadQuestion() {
 
   shuffledOptions.forEach(option => {
     const button = document.createElement("button");
+
     button.type = "button";
     button.textContent = option;
 
@@ -156,6 +197,10 @@ function loadQuestion() {
   updateScore();
   startTimer();
 }
+
+// ========================================
+// CHECK ANSWER
+// ========================================
 
 function checkAnswer(selectedAnswer) {
   if (answered || completed) return;
@@ -183,37 +228,61 @@ function checkAnswer(selectedAnswer) {
   updateScore();
 
   current++;
+
   setTimeout(loadQuestion, 1300);
 }
 
-function finishQuiz() {
+// ========================================
+// COMPLETE QUIZ
+// ========================================
+
+async function finishQuiz() {
+  if (completed) return;
+
   completed = true;
   clearInterval(timer);
 
-  timerElement.textContent = "Completed";
+  if (timerElement) {
+    timerElement.textContent = "Completed";
+  }
 
-  questionElement.textContent = "Congratulations! You completed this round.";
+  if (questionElement) {
+    questionElement.textContent =
+      "Congratulations! You completed this round.";
+  }
 
-  optionsElement.replaceChildren();
+  if (optionsElement) {
+    optionsElement.replaceChildren();
 
-  const message = document.createElement("p");
-  message.textContent =
-    `Your score: ${score} points out of ${QUESTIONS_PER_ROUND * POINTS_PER_CORRECT_ANSWER}.`;
+    const message = document.createElement("p");
 
-  message.style.color = "#4ade80";
-  message.style.marginBottom = "15px";
+    message.textContent =
+      "Your score: " + score + " points out of " +
+      (QUESTIONS_PER_ROUND * POINTS_PER_CORRECT_ANSWER) + ".";
 
-  optionsElement.appendChild(message);
+    message.style.color = "#4ade80";
+    message.style.marginBottom = "15px";
 
-  const restartButton = document.createElement("button");
-  restartButton.type = "button";
-  restartButton.textContent = "Start Another Round";
-  restartButton.addEventListener("click", restartQuiz);
+    optionsElement.appendChild(message);
 
-  optionsElement.appendChild(restartButton);
+    const restartButton = document.createElement("button");
+
+    restartButton.type = "button";
+    restartButton.textContent = "Start Another Round";
+    restartButton.addEventListener("click", restartQuiz);
+
+    optionsElement.appendChild(restartButton);
+  }
 
   feedbackElement.textContent = "Keep learning and improving!";
+
+  await saveBestScore();
+  await loadLeaderboard();
 }
+
+// ========================================
+// RESTART QUIZ
+// ========================================
 
 function restartQuiz() {
   clearInterval(timer);
@@ -229,15 +298,27 @@ function restartQuiz() {
   loadQuestion();
 }
 
+// ========================================
+// START QUIZ
+// ========================================
+
 function startQuiz() {
   quizQuestions = shuffleArray(questions).slice(0, QUESTIONS_PER_ROUND);
+
   current = 0;
   score = 0;
+  answered = false;
+  completed = false;
+
   updateScore();
   loadQuestion();
+  loadLeaderboard();
 }
 
-// Firebase login protection
+// ========================================
+// FIREBASE AUTHENTICATION
+// ========================================
+
 if (typeof firebase !== "undefined" && firebase.auth) {
   firebase.auth().onAuthStateChanged(user => {
     if (user) {
@@ -249,7 +330,124 @@ if (typeof firebase !== "undefined" && firebase.auth) {
   });
 } else {
   console.error("Firebase authentication is not available.");
+
   if (questionElement) {
-    questionElement.textContent = "Unable to connect to the login service. Please refresh.";
+    questionElement.textContent =
+      "Unable to connect to the login service. Please refresh.";
+  }
+}
+
+// ========================================
+// SAVE BEST SCORE
+// ========================================
+
+async function saveBestScore() {
+  const user = firebase.auth().currentUser;
+
+  if (!user || typeof db === "undefined" || !db) {
+    console.error("Firebase or user session unavailable.");
+    return;
+  }
+
+  const userId = user.uid;
+
+  const username =
+    user.displayName ||
+    "Learner " + userId.substring(0, 5);
+
+  const userRef = db.collection("leaderboard").doc(userId);
+
+  try {
+    await db.runTransaction(async transaction => {
+      const snapshot = await transaction.get(userRef);
+
+      const oldPoints = snapshot.exists
+        ? Number(snapshot.data().points || 0)
+        : 0;
+
+      if (!snapshot.exists || score > oldPoints) {
+        transaction.set(userRef, {
+          name: username.substring(0, 30),
+          points: score,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+      }
+    });
+
+    console.log("Best score saved.");
+
+  } catch (error) {
+    console.error("Could not save best score:", error);
+  }
+}
+
+// ========================================
+// LOAD TOP 10 LEARNERS
+// ========================================
+
+async function loadLeaderboard() {
+  if (!leaderboardElement) return;
+
+  if (typeof db === "undefined" || !db) {
+    leaderboardElement.textContent =
+      "Leaderboard connection unavailable.";
+    return;
+  }
+
+  leaderboardElement.textContent = "Loading leaderboard...";
+
+  try {
+    const snapshot = await db
+      .collection("leaderboard")
+      .orderBy("points", "desc")
+      .limit(10)
+      .get();
+
+    leaderboardElement.replaceChildren();
+
+    if (snapshot.empty) {
+      leaderboardElement.textContent =
+        "No learners on the leaderboard yet.";
+      return;
+    }
+
+    const currentUser = firebase.auth().currentUser;
+
+    snapshot.forEach((doc, index) => {
+      const data = doc.data();
+
+      const item = document.createElement("div");
+      item.className = "leaderboard-item";
+
+      if (currentUser && currentUser.uid === doc.id) {
+        item.classList.add("my-rank");
+      }
+
+      const left = document.createElement("div");
+      left.className = "leaderboard-user";
+
+      const rank = document.createElement("span");
+      rank.className = "leaderboard-rank";
+      rank.textContent = "#" + (index + 1);
+
+      const name = document.createElement("span");
+      name.className = "leaderboard-name";
+      name.textContent = data.name || "Learner";
+
+      const points = document.createElement("span");
+      points.className = "leaderboard-points";
+      points.textContent = Number(data.points || 0) + " pts";
+
+      left.append(rank, name);
+      item.append(left, points);
+
+      leaderboardElement.appendChild(item);
+    });
+
+  } catch (error) {
+    console.error("Leaderboard loading error:", error);
+
+    leaderboardElement.textContent =
+      "Unable to load leaderboard. Please try again.";
   }
 }
