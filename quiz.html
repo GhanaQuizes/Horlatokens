@@ -2,585 +2,279 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1220">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17132f">
+  <title>Quiz - QuizLearn</title>
+  <link rel="stylesheet" href="style.css">
 
-<title>Ghana Quiz Earn - Dashboard</title>
-
-<!-- Firebase -->
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
-
-<!-- Paystack -->
-<script src="https://js.paystack.co/v1/inline.js"></script>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', Arial, sans-serif;
-}
-
-body {
-    background: #0b1220;
-    color: #f8fafc;
-    min-height: 100vh;
-    overflow-x: hidden;
-}
-
-:root {
-    --green: #22c55e;
-    --blue: #3b82f6;
-    --card: #151f32;
-    --muted: #94a3b8;
-}
-
-/* HEADER */
-
-.header {
-    background: #111c2e;
-    padding: 18px 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #263449;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-}
-
-.logo {
-    font-size: 20px;
-    font-weight: 800;
-    color: var(--green);
-}
-
-.logo span {
-    color: white;
-}
-
-.header-tag {
-    font-size: 12px;
-    background: #173b2b;
-    color: #4ade80;
-    padding: 7px 12px;
-    border-radius: 30px;
-}
-
-/* MAIN */
-
-.container {
-    width: 100%;
-    max-width: 1050px;
-    padding: 25px 18px 50px;
-    margin: auto;
-}
-
-.welcome {
-    margin-bottom: 25px;
-}
-
-.welcome h1 {
-    font-size: 27px;
-    margin-bottom: 8px;
-}
-
-.welcome p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-/* BALANCE CARD */
-
-.balance-card {
-    background: linear-gradient(135deg, #14532d, #166534, #15803d);
-    border-radius: 22px;
-    padding: 25px;
-    margin-bottom: 22px;
-    box-shadow: 0 12px 35px rgba(0,0,0,.25);
-}
-
-.balance-title {
-    color: #dcfce7;
-    font-size: 14px;
-}
-
-#balance {
-    font-size: 30px;
-    font-weight: 800;
-    margin: 12px 0 20px;
-    color: white;
-}
-
-.balance-actions {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.action-btn {
-    flex: 1;
-    padding: 13px;
-    border: none;
-    border-radius: 12px;
-    background: white;
-    color: #14532d;
-    font-weight: 700;
-    cursor: pointer;
-    font-size: 14px;
-}
-
-.withdraw-btn {
-    background: #0f172a;
-    color: white;
-    border: 1px solid #86efac;
-}
-
-button {
-    transition: .2s;
-}
-
-button:hover {
-    filter: brightness(1.12);
-    transform: translateY(-2px);
-}
-
-/* TIMER */
-
-.timer-card {
-    background: var(--card);
-    border: 1px solid #263449;
-    border-radius: 18px;
-    padding: 18px;
-    margin-bottom: 22px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.timer-label {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-#timer {
-    color: #4ade80;
-    font-size: 22px;
-    font-weight: 800;
-}
-
-/* QUIZ */
-
-.quiz-card {
-    background: var(--card);
-    border: 1px solid #263449;
-    border-radius: 22px;
-    padding: 25px;
-    margin-bottom: 25px;
-}
-
-.quiz-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-    gap: 10px;
-}
-
-.quiz-heading h2 {
-    font-size: 19px;
-}
-
-.quiz-badge {
-    background: #183d2b;
-    color: #4ade80;
-    padding: 7px 12px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: bold;
-}
-
-.warning {
-    color: #fbbf24;
-    font-size: 13px;
-    margin-bottom: 20px;
-    background: #352a16;
-    padding: 12px;
-    border-radius: 10px;
-}
-
-#question {
-    font-size: 21px;
-    font-weight: 700;
-    line-height: 1.5;
-    margin: 20px 0;
-    text-align: left;
-}
-
-#options {
-    display: grid;
-    gap: 12px;
-}
-
-#options button {
-    width: 100%;
-    padding: 16px;
-    background: #202d42;
-    border: 1px solid #34445e;
-    border-radius: 13px;
-    color: white;
-    text-align: left;
-    font-size: 15px;
-    cursor: pointer;
-    margin: 0;
-}
-
-#options button:hover {
-    background: #17452f;
-    border-color: var(--green);
-}
-
-/* TRANSACTIONS */
-
-.section-card {
-    background: var(--card);
-    border: 1px solid #263449;
-    padding: 22px;
-    border-radius: 20px;
-    margin-bottom: 25px;
-}
-
-.section-title {
-    font-size: 19px;
-    margin-bottom: 18px;
-}
-
-.refresh-btn {
-    background: #243b62;
-    color: white;
-    padding: 12px 18px;
-    border: none;
-    border-radius: 10px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-bottom: 15px;
-}
-
-#transactions {
-    text-align: left;
-}
-
-.transaction-card {
-    background: #202d42;
-    padding: 15px;
-    border-radius: 12px;
-    margin-bottom: 10px;
-    border: 1px solid #34445e;
-}
-
-/* PROFILE */
-
-.profile-container {
-    background: var(--card);
-    border: 1px solid #263449;
-    padding: 25px;
-    border-radius: 20px;
-    text-align: center;
-    max-width: 420px;
-    margin: 30px auto;
-}
-
-#profilePic {
-    width: 95px;
-    height: 95px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid var(--green);
-    cursor: pointer;
-}
-
-.name {
-    margin-top: 12px;
-    font-size: 19px;
-}
-
-.verified {
-    color: #3b82f6;
-}
-
-.contact-box {
-    display: none;
-    margin-top: 20px;
-}
-
-.contact-btn {
-    display: block;
-    padding: 13px;
-    margin: 10px 0;
-    border-radius: 10px;
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.whatsapp {
-    background: #16a34a;
-}
-
-.email {
-    background: #2563eb;
-}
-
-/* FOOTER */
-
-footer {
-    text-align: center;
-    padding: 25px;
-    color: #64748b;
-    font-size: 12px;
-    border-top: 1px solid #263449;
-}
-
-@media(max-width:600px) {
-    .header {
-        padding: 15px;
+  <style>
+    body {
+      margin: 0;
+      background: #100d22;
+      color: #fff;
+      font-family: Arial, sans-serif;
     }
 
-    .container {
-        padding: 20px 14px 40px;
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 6%;
+      background: #191532;
+      border-bottom: 1px solid #30294f;
     }
 
-    .welcome h1 {
-        font-size: 23px;
+    .quiz-logo {
+      color: #a78bfa;
+      font-size: 23px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .quiz-nav a {
+      color: #ddd6fe;
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 14px;
+    }
+
+    .quiz-container {
+      width: 92%;
+      max-width: 760px;
+      margin: 35px auto;
+    }
+
+    .quiz-heading {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .quiz-heading h1 {
+      margin-bottom: 8px;
+      font-size: 30px;
+    }
+
+    .quiz-heading p {
+      color: #b8b2d0;
+    }
+
+    .points-card {
+      background: linear-gradient(135deg, #5b36c9, #8b5cf6);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .points-card small {
+      display: block;
+      opacity: .85;
+      margin-bottom: 7px;
+    }
+
+    #balance {
+      font-size: 30px;
+      font-weight: bold;
     }
 
     .quiz-card {
-        padding: 18px;
+      background: #1c1835;
+      border: 1px solid #383054;
+      border-radius: 18px;
+      padding: 25px;
+      box-shadow: 0 12px 35px rgba(0,0,0,.2);
+    }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      color: #c4b5fd;
+    }
+
+    .timer-box {
+      background: #302650;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: bold;
     }
 
     #question {
+      font-size: 21px;
+      line-height: 1.5;
+      margin: 20px 0;
+    }
+
+    #options {
+      display: grid;
+      gap: 12px;
+    }
+
+    #options button {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #514573;
+      border-radius: 11px;
+      background: #292345;
+      color: white;
+      text-align: left;
+      font-size: 16px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    #options button:hover {
+      background: #49377c;
+      border-color: #a78bfa;
+    }
+
+    #options button:disabled {
+      cursor: not-allowed;
+      opacity: .7;
+    }
+
+    #quizFeedback {
+      margin-top: 18px;
+      font-weight: bold;
+      color: #c4b5fd;
+    }
+
+    .leaderboard-card {
+      margin-top: 25px;
+      padding: 23px;
+      border-radius: 17px;
+      background: #1c1835;
+      border: 1px solid #383054;
+    }
+
+    .leaderboard-card h2 {
+      margin-top: 0;
+      color: #c4b5fd;
+    }
+
+    #leaderboard {
+      display: grid;
+      gap: 10px;
+    }
+
+    .leaderboard-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px;
+      background: #292345;
+      border-radius: 10px;
+    }
+
+    .quiz-note {
+      color: #aaa2c6;
+      font-size: 13px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 500px) {
+      .quiz-header {
+        padding: 15px 4%;
+      }
+
+      .quiz-nav a {
+        margin-left: 9px;
+        font-size: 12px;
+      }
+
+      .quiz-card {
+        padding: 18px;
+      }
+
+      #question {
         font-size: 18px;
+      }
     }
-
-    .balance-card {
-        padding: 20px;
-    }
-
-    .balance-actions {
-        flex-direction: column;
-    }
-
-    .timer-card {
-        padding: 15px;
-    }
-}
-   
-.leaderboard-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    padding: 15px;
-    margin-bottom: 10px;
-    background: #202d42;
-    border: 1px solid #34445e;
-    border-radius: 12px;
-}
-
-.leaderboard-user {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.leaderboard-rank {
-    font-size: 18px;
-    font-weight: 800;
-    color: #4ade80;
-}
-
-.leaderboard-name {
-    font-weight: 700;
-}
-
-.leaderboard-points {
-    color: #4ade80;
-    font-weight: 800;
-}
-
-.my-rank {
-    border-color: #22c55e;
-}
- 
-</style>
+  </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
+  <header class="quiz-header">
+    <a class="quiz-logo" href="index.html">QuizLearn</a>
 
-<header class="header">
-    <div class="logo">🇬🇭 GHANA <span>QUIZ EARN</span></div>
-    <div class="header-tag">QUIZ DASHBOARD</div>
-</header>
+    <nav class="quiz-nav">
+      <a href="index.html">Home</a>
+      <a href="quiz.html">Quiz</a>
+    </nav>
+  </header>
 
-<main class="container">
+  <main class="quiz-container">
 
-    <!-- WELCOME -->
-
-    <section class="welcome">
-        <h1>Welcome to Your Dashboard 👋</h1>
-        <p>Test your knowledge and learn something new every day.</p>
+    <section class="quiz-heading">
+      <h1>Knowledge Challenge</h1>
+      <p>Learn something new with every question.</p>
     </section>
 
-    <!-- BALANCE -->      
-<section class="balance-card">
-    <p class="balance-title">Your Learning Points</p>
-    <p id="balance">Points: 0</p>
-    <p style="color:#dcfce7;font-size:13px;">
-        Earn points by answering educational questions correctly.
-        Points have no cash value.
-    </p>
-</section>
-
-    <!-- TIMER -->
-
-    <section class="timer-card">
-
-        <div>
-            <p class="timer-label">QUESTION TIMER</p>
-            <p style="font-size:13px;margin-top:5px;color:#cbd5e1;">
-                Answer before time runs out
-            </p>
-        </div>
-
-        <div id="timer">Time left: 10s</div>
-
+    <section class="points-card">
+      <small>Your Learning Points</small>
+      <div id="balance">0</div>
     </section>
-
-    <!-- QUIZ -->
 
     <section class="quiz-card">
 
-        <div class="quiz-heading">
-            <h2>🧠 Knowledge Challenge</h2>
-            <span class="quiz-badge">LIVE QUIZ</span>
-            <p id="quizProgress" style="color:#94a3b8;">
-    Question 1 of 10
-</p>
-        </div>
+      <div class="quiz-top">
+        <span id="quizProgress">Question 1 of 10</span>
 
-        <div class="warning">
-            ⚠️ Read every question carefully before selecting an answer.
+        <div class="timer-box">
+          Time: <span id="timer">10</span>s
         </div>
+      </div>
 
-        <div id="question">
-            Loading your question...
-        </div>
+      <h2 id="question">Loading your first question...</h2>
 
-        <div id="options"></div>
+      <div id="options"></div>
+
+      <div id="quizFeedback" aria-live="polite"></div>
 
     </section>
-    
-<section class="section-card">
-    <h2 class="section-title">🏆 QuizLearn Leaderboard</h2>
-    <p style="color:#94a3b8;font-size:13px;margin-bottom:18px;">
-        Top 10 learners ranked by their highest quiz score.
+
+    <section class="leaderboard-card">
+      <h2>Top 10 Learners</h2>
+      <p>Highest practice scores</p>
+      <div id="leaderboard">
+        Loading leaderboard...
+      </div>
+    </section>
+
+    <p class="quiz-note">
+      QuizLearn points are practice points only. They have no cash value.
     </p>
 
-    <div id="leaderboard">
-        Loading leaderboard...
-    </div>
-</section>
+  </main>
 
+  <!-- Firebase libraries -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
 
-    <!-- TRANSACTIONS -->
+  <script>
+    // Keep your existing Firebase project configuration here.
+    // Copy it from your previous quiz.html.
+    const firebaseConfig = {
+      apiKey: "YOUR_EXISTING_FIREBASE_API_KEY",
+      authDomain: "YOUR_EXISTING_AUTH_DOMAIN",
+      projectId: "YOUR_EXISTING_PROJECT_ID"
+    };
 
-    <section class="section-card">
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
 
-        <h2 class="section-title">📊 Transaction History</h2>
+    const db = firebase.firestore();
+  </script>
 
-        <button class="refresh-btn" onclick="loadTransactions()">
-            ↻ Refresh History
-        </button>
-
-        <div id="transactions">
-            Your transaction history will appear here.
-        </div>
-
-    </section>
-
-    <!-- PROFILE -->
-
-        <h3 class="name">
-            Mc.Obedient <span class="verified">®️</span>
-        </h3>
-
-        <p style="color:#94a3b8;font-size:13px;margin-top:8px;">
-            Founder • Ghana Quiz Earn
-        </p>
-
-        <div id="contactBox" class="contact-box">
-
-            <a href="https://wa.me/233534660385"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="contact-btn whatsapp">
-                WhatsApp
-            </a>
-
-            <a href="mailto:horlalidakekwesi@gmail.com"
-               class="contact-btn email">
-                Email
-            </a>
-        </div>
-        </div>
-
-    </section>
-
-</main>
-
-<footer>
-    © 2026 Ghana Quiz Earn. All Rights Reserved.®️
-</footer>
-
-<!-- FIREBASE CONFIGURATION -->
-
-<script>
-const firebaseConfig = {
-    apiKey: "AIzaSyAKv8UI97QASjdizQJ81ebnusWoTLSHqYQ",
-    authDomain: "ghana-quiz-earn.firebaseapp.com",
-    projectId: "ghana-quiz-earn"
-};
-
-if (!firebase.apps.length) {
-    firebase.initializeApp(firebaseConfig);
-}
-
-const db = firebase.firestore();
-</script>
-
-<!-- EXISTING QUIZ SYSTEM: LOAD ONLY ONCE -->
-
-<script src="quiz.js"></script>
-
-<!-- PROFILE CONTACT POPUP -->
-
-<script>
-const profilePic = document.getElementById("profilePic");
-const contactBox = document.getElementById("contactBox");
-
-profilePic.addEventListener("click", function() {
-
-    const isHidden = getComputedStyle(contactBox).display === "none";
-
-    contactBox.style.display = isHidden ? "block" : "none";
-
-});
-</script>
+  <!-- Your updated quiz logic -->
+  <script src="quiz.js"></script>
 
 </body>
 </html>
