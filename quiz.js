@@ -1,409 +1,255 @@
+
 let current = 0;
 let timer = null;
 let timeLeft = 10;
 let answered = false;
 let score = 0;
+let completed = false;
 
-// Keep your existing questions array above this code.
+const QUESTIONS_PER_ROUND = 10;
+const POINTS_PER_CORRECT_ANSWER = 10;
+
 const questions = [
-  {
-    question: "What is the capital city of Ghana?",
-    options: ["Kumasi", "Accra", "Tamale", "Ho"],
-    answer: "Accra"
-  },
-  {
-    question: "Who was Ghana's first President?",
-    options: ["J. J. Rawlings", "John Kufuor", "Kwame Nkrumah", "Edward Akufo-Addo"],
-    answer: "Kwame Nkrumah"
-  },
-  {
-    question: "When did Ghana gain independence?",
-    options: ["1956", "1957", "1960", "1966"],
-    answer: "1957"
-  },
-  {
-    question: "What is the currency of Ghana?",
-    options: ["Naira", "Cedi", "Dollar", "Rand"],
-    answer: "Cedi"
-  },
-  {
-    question: "What is Ghana's national language?",
-    options: ["Twi", "Ewe", "English", "Ga"],
-    answer: "English"
-  },
-  {
-    question: "Which ocean borders Ghana?",
-    options: ["Indian Ocean", "Atlantic Ocean", "Pacific Ocean", "Arctic Ocean"],
-    answer: "Atlantic Ocean"
-  },
-  {
-    question: "What is the largest city in Ghana?",
-    options: ["Ho", "Accra", "Cape Coast", "Sunyani"],
-    answer: "Accra"
-  },
-  {
-    question: "Which region is Ho located in?",
-    options: ["Ashanti", "Volta", "Central", "Eastern"],
-    answer: "Volta"
-  },
-  {
-    question: "What is the name of Ghana's national football team?",
-    options: ["Eagles", "Black Stars", "Lions", "Warriors"],
-    answer: "Black Stars"
-  },
-  {
-    question: "Which lake is famous for being one of the world's largest artificial lakes?",
-    options: ["Lake Bosomtwe", "Lake Volta", "Lake Victoria", "Lake Chad"],
-    answer: "Lake Volta"
-  },
-  {
-    question: "What is the national capital of the United Kingdom?",
-    options: ["Manchester", "London", "Birmingham", "Liverpool"],
-    answer: "London"
-  },
-  {
-    question: "How many days are in a leap year?",
-    options: ["364", "365", "366", "367"],
-    answer: "366"
-  },
-  {
-    question: "Which planet is known as the Red Planet?",
-    options: ["Venus", "Mars", "Jupiter", "Mercury"],
-    answer: "Mars"
-  },
-  {
-    question: "Which organ pumps blood around the human body?",
-    options: ["Lungs", "Brain", "Heart", "Kidney"],
-    answer: "Heart"
-  },
-  {
-    question: "What gas do plants absorb from the atmosphere?",
-    options: ["Oxygen", "Carbon dioxide", "Hydrogen", "Nitrogen"],
-    answer: "Carbon dioxide"
-  },
-  {
-    question: "What is 12 × 8?",
-    options: ["86", "92", "96", "108"],
-    answer: "96"
-  },
-  {
-    question: "What is the square root of 81?",
-    options: ["7", "8", "9", "10"],
-    answer: "9"
-  },
-  {
-    question: "Which computer component is often called the brain of the computer?",
-    options: ["Monitor", "CPU", "Keyboard", "Mouse"],
-    answer: "CPU"
-  },
-  {
-    question: "What does WWW stand for?",
-    options: ["World Wide Web", "World Web Window", "Wide World Wire", "Web World Work"],
-    answer: "World Wide Web"
-  },
-  {
-    question: "Which language is commonly used for web page structure?",
-    options: ["Python", "HTML", "C++", "Java"],
-    answer: "HTML"
-  },
-  {
-    question: "How many continents are there?",
-    options: ["5", "6", "7", "8"],
-    answer: "7"
-  },
-  {
-    question: "Which country is famous for the Eiffel Tower?",
-    options: ["Italy", "France", "Germany", "Spain"],
-    answer: "France"
-  },
-  {
-    question: "What is the largest land animal?",
-    options: ["Lion", "Giraffe", "African elephant", "Rhinoceros"],
-    answer: "African elephant"
-  },
-  {
-    question: "Which instrument is used to measure temperature?",
-    options: ["Barometer", "Thermometer", "Speedometer", "Compass"],
-    answer: "Thermometer"
-  },
-  {
-    question: "What is the process by which plants make food?",
-    options: ["Respiration", "Photosynthesis", "Digestion", "Evaporation"],
-    answer: "Photosynthesis"
-  },
-  {
-    question: "Which Ghanaian festival is celebrated by the people of the Ga community?",
-    options: ["Homowo", "Hogbetsotso", "Aboakyir", "Odwira"],
-    answer: "Homowo"
-  },
-  {
-    question: "What is the highest court in Ghana?",
-    options: ["High Court", "Circuit Court", "Supreme Court", "District Court"],
-    answer: "Supreme Court"
-  },
-  {
-    question: "Which Ghanaian city is famous for Cape Coast Castle?",
-    options: ["Koforidua", "Cape Coast", "Bolgatanga", "Wa"],
-    answer: "Cape Coast"
-  },
-  {
-    question: "What does AI stand for?",
-    options: ["Automated Internet", "Artificial Intelligence", "Advanced Information", "Automatic Interface"],
-    answer: "Artificial Intelligence"
-  },
-  {
-    question: "Which device is used to connect a computer to a network wirelessly?",
-    options: ["Printer", "Wi-Fi adapter", "Scanner", "Projector"],
-    answer: "Wi-Fi adapter"
-  }
+  { question: "What is the capital city of Ghana?", options: ["Kumasi", "Accra", "Tamale", "Ho"], answer: "Accra" },
+  { question: "Who was Ghana's first President?", options: ["J. J. Rawlings", "John Kufuor", "Kwame Nkrumah", "Edward Akufo-Addo"], answer: "Kwame Nkrumah" },
+  { question: "When did Ghana gain independence?", options: ["1956", "1957", "1960", "1966"], answer: "1957" },
+  { question: "What is the currency of Ghana?", options: ["Naira", "Cedi", "Dollar", "Rand"], answer: "Cedi" },
+  { question: "What is Ghana's official language?", options: ["Twi", "Ewe", "English", "Ga"], answer: "English" },
+  { question: "Which ocean borders Ghana?", options: ["Indian Ocean", "Atlantic Ocean", "Pacific Ocean", "Arctic Ocean"], answer: "Atlantic Ocean" },
+  { question: "Which region is Ho located in?", options: ["Ashanti", "Volta", "Central", "Eastern"], answer: "Volta" },
+  { question: "What is Ghana's national football team called?", options: ["Eagles", "Black Stars", "Lions", "Warriors"], answer: "Black Stars" },
+  { question: "Which lake is famous as one of the world's largest artificial lakes?", options: ["Lake Bosomtwe", "Lake Volta", "Lake Victoria", "Lake Chad"], answer: "Lake Volta" },
+  { question: "How many days are in a leap year?", options: ["364", "365", "366", "367"], answer: "366" },
+  { question: "Which planet is known as the Red Planet?", options: ["Venus", "Mars", "Jupiter", "Mercury"], answer: "Mars" },
+  { question: "Which organ pumps blood around the human body?", options: ["Lungs", "Brain", "Heart", "Kidney"], answer: "Heart" },
+  { question: "What gas do plants absorb from the atmosphere?", options: ["Oxygen", "Carbon dioxide", "Hydrogen", "Nitrogen"], answer: "Carbon dioxide" },
+  { question: "What is 12 × 8?", options: ["86", "92", "96", "108"], answer: "96" },
+  { question: "What is the square root of 81?", options: ["7", "8", "9", "10"], answer: "9" },
+  { question: "Which computer component is often called the brain of the computer?", options: ["Monitor", "CPU", "Keyboard", "Mouse"], answer: "CPU" },
+  { question: "What does WWW stand for?", options: ["World Wide Web", "World Web Window", "Wide World Wire", "Web World Work"], answer: "World Wide Web" },
+  { question: "Which language is commonly used for web page structure?", options: ["Python", "HTML", "C++", "Java"], answer: "HTML" },
+  { question: "How many continents are there?", options: ["5", "6", "7", "8"], answer: "7" },
+  { question: "Which country is famous for the Eiffel Tower?", options: ["Italy", "France", "Germany", "Spain"], answer: "France" },
+  { question: "What is the largest land animal?", options: ["Lion", "Giraffe", "African elephant", "Rhinoceros"], answer: "African elephant" },
+  { question: "Which instrument measures temperature?", options: ["Barometer", "Thermometer", "Speedometer", "Compass"], answer: "Thermometer" },
+  { question: "What is the process by which plants make food?", options: ["Respiration", "Photosynthesis", "Digestion", "Evaporation"], answer: "Photosynthesis" },
+  { question: "Which festival is celebrated by the Ga community?", options: ["Homowo", "Hogbetsotso", "Aboakyir", "Odwira"], answer: "Homowo" },
+  { question: "What is the highest court in Ghana?", options: ["High Court", "Circuit Court", "Supreme Court", "District Court"], answer: "Supreme Court" },
+  { question: "Which Ghanaian city is famous for Cape Coast Castle?", options: ["Koforidua", "Cape Coast", "Bolgatanga", "Wa"], answer: "Cape Coast" },
+  { question: "What does AI stand for?", options: ["Automated Internet", "Artificial Intelligence", "Advanced Information", "Automatic Interface"], answer: "Artificial Intelligence" },
+  { question: "Which device connects a computer to a network wirelessly?", options: ["Printer", "Wi-Fi adapter", "Scanner", "Projector"], answer: "Wi-Fi adapter" },
+  { question: "What is the capital of the United Kingdom?", options: ["Manchester", "London", "Birmingham", "Liverpool"], answer: "London" },
+  { question: "Which planet is the largest in our solar system?", options: ["Earth", "Mars", "Jupiter", "Venus"], answer: "Jupiter" }
 ];
-// ========================================
-// SHUFFLE QUESTIONS
-// ========================================
 
 function shuffleArray(array) {
-    for (let i = array.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
+  const copy = [...array];
 
-        [array[i], array[j]] = [array[j], array[i]];
-    }
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
 
-    return array;
+  return copy;
 }
 
-const quizQuestions = shuffleArray([...questions]);
-
-// ========================================
-// ELEMENTS
-// ========================================
+let quizQuestions = [];
 
 const questionElement = document.getElementById("question");
 const optionsElement = document.getElementById("options");
 const timerElement = document.getElementById("timer");
 const balanceElement = document.getElementById("balance");
 
-// Use the existing balance display for educational points.
-if (balanceElement) {
-    balanceElement.textContent = "Points: 0";
-}
-
-// Feedback area
 const feedbackElement = document.createElement("p");
 feedbackElement.id = "quizFeedback";
 feedbackElement.style.marginTop = "18px";
 feedbackElement.style.fontWeight = "bold";
+feedbackElement.setAttribute("aria-live", "polite");
 
 if (optionsElement) {
-    optionsElement.after(feedbackElement);
+  optionsElement.after(feedbackElement);
 }
-
-// ========================================
-// UPDATE SCORE
-// ========================================
 
 function updateScore() {
-    if (balanceElement) {
-        balanceElement.textContent = "Points: " + score;
-    }
+  if (balanceElement) {
+    balanceElement.textContent = "Points: " + score;
+  }
+
+  const progress = document.getElementById("quizProgress");
+  if (progress) {
+    progress.textContent =
+      `Question ${Math.min(current + 1, QUESTIONS_PER_ROUND)} of ${QUESTIONS_PER_ROUND}`;
+  }
 }
-
-// ========================================
-// TIMER
-// ========================================
-
-function startTimer() {
-
-    clearInterval(timer);
-
-    timeLeft = 10;
-    answered = false;
-
-    timerElement.textContent = "Time left: 10s";
-
-    timer = setInterval(() => {
-
-        timeLeft--;
-
-        timerElement.textContent =
-            "Time left: " + timeLeft + "s";
-
-        if (timeLeft <= 0) {
-
-            clearInterval(timer);
-
-            if (!answered) {
-
-                answered = true;
-
-                feedbackElement.textContent =
-                    "⏰ Time is up!";
-
-                feedbackElement.style.color = "#fbbf24";
-
-                disableOptions();
-
-                current++;
-
-                setTimeout(loadQuestion, 1000);
-            }
-        }
-
-    }, 1000);
-}
-
-// ========================================
-// DISABLE ANSWER BUTTONS
-// ========================================
 
 function disableOptions() {
+  if (!optionsElement) return;
 
-    const buttons = optionsElement.querySelectorAll("button");
-
-    buttons.forEach(button => {
-        button.disabled = true;
-        button.style.opacity = "0.6";
-        button.style.cursor = "not-allowed";
-    });
+  optionsElement.querySelectorAll("button").forEach(button => {
+    button.disabled = true;
+    button.style.opacity = "0.65";
+    button.style.cursor = "not-allowed";
+  });
 }
 
-// ========================================
-// LOAD QUESTION
-// ========================================
+function startTimer() {
+  clearInterval(timer);
+
+  timeLeft = 10;
+  answered = false;
+
+  if (timerElement) {
+    timerElement.textContent = "Time left: 10s";
+  }
+
+  timer = setInterval(() => {
+    timeLeft--;
+
+    if (timerElement) {
+      timerElement.textContent = "Time left: " + timeLeft + "s";
+    }
+
+    if (timeLeft <= 0) {
+      clearInterval(timer);
+      if (!answered) {
+        answered = true;
+        feedbackElement.textContent = "Time is up!";
+        feedbackElement.style.color = "#fbbf24";
+        disableOptions();
+        current++;
+        setTimeout(loadQuestion, 1200);
+      }
+    }
+  }, 1000);
+}
 
 function loadQuestion() {
+  clearInterval(timer);
 
-    clearInterval(timer);
+  if (!questionElement || !optionsElement || !timerElement) return;
 
-    if (current >= quizQuestions.length) {
+  if (current >= quizQuestions.length) {
+    finishQuiz();
+    return;
+  }
 
-        timerElement.textContent = "Quiz completed!";
+  const q = quizQuestions[current];
 
-        questionElement.textContent =
-            "🎉 Congratulations! You completed the quiz.";
+  questionElement.textContent = q.question;
+  optionsElement.replaceChildren();
+  feedbackElement.textContent = "";
 
-        optionsElement.replaceChildren();
+  const shuffledOptions = shuffleArray(q.options);
 
-        feedbackElement.textContent =
-            "Your final score: " + score +
-            " out of " + quizQuestions.length;
+  shuffledOptions.forEach(option => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = option;
 
-        feedbackElement.style.color = "#4ade80";
-
-        const restartButton = document.createElement("button");
-
-        restartButton.textContent = "Play Again";
-
-        restartButton.onclick = restartQuiz;
-
-        optionsElement.appendChild(restartButton);
-
-        return;
-    }
-
-    const q = quizQuestions[current];
-
-    questionElement.textContent =
-        (current + 1) + ". " + q.question;
-
-    optionsElement.replaceChildren();
-
-    feedbackElement.textContent = "";
-
-    const shuffledOptions = shuffleArray([...q.options]);
-
-    shuffledOptions.forEach(option => {
-
-        const button = document.createElement("button");
-
-        button.textContent = option;
-
-        button.type = "button";
-
-        button.addEventListener("click", () => {
-            checkAnswer(option);
-        });
-
-        optionsElement.appendChild(button);
-
+    button.addEventListener("click", () => {
+      checkAnswer(option);
     });
 
-    startTimer();
-}
+    optionsElement.appendChild(button);
+  });
 
-// ========================================
-// CHECK ANSWER
-// ========================================
+  updateScore();
+  startTimer();
+}
 
 function checkAnswer(selectedAnswer) {
+  if (answered || completed) return;
 
-    if (answered) return;
+  answered = true;
+  clearInterval(timer);
 
-    answered = true;
+  const q = quizQuestions[current];
 
-    clearInterval(timer);
+  if (selectedAnswer === q.answer) {
+    score += POINTS_PER_CORRECT_ANSWER;
 
-    const q = quizQuestions[current];
+    feedbackElement.textContent =
+      "Correct! +" + POINTS_PER_CORRECT_ANSWER + " learning points.";
 
-    if (selectedAnswer === q.answer) {
+    feedbackElement.style.color = "#4ade80";
+  } else {
+    feedbackElement.textContent =
+      "Not quite. Correct answer: " + q.answer;
 
-        score++;
+    feedbackElement.style.color = "#f87171";
+  }
 
-        updateScore();
+  disableOptions();
+  updateScore();
 
-        feedbackElement.textContent =
-            "✅ Correct answer! Well done.";
-
-        feedbackElement.style.color = "#4ade80";
-
-    } else {
-
-        feedbackElement.textContent =
-            "❌ Incorrect. Correct answer: " + q.answer;
-
-        feedbackElement.style.color = "#f87171";
-    }
-
-    disableOptions();
-
-    current++;
-
-    setTimeout(loadQuestion, 1400);
+  current++;
+  setTimeout(loadQuestion, 1300);
 }
 
-// ========================================
-// RESTART QUIZ
-// ========================================
+function finishQuiz() {
+  completed = true;
+  clearInterval(timer);
+
+  timerElement.textContent = "Completed";
+
+  questionElement.textContent = "Congratulations! You completed this round.";
+
+  optionsElement.replaceChildren();
+
+  const message = document.createElement("p");
+  message.textContent =
+    `Your score: ${score} points out of ${QUESTIONS_PER_ROUND * POINTS_PER_CORRECT_ANSWER}.`;
+
+  message.style.color = "#4ade80";
+  message.style.marginBottom = "15px";
+
+  optionsElement.appendChild(message);
+
+  const restartButton = document.createElement("button");
+  restartButton.type = "button";
+  restartButton.textContent = "Start Another Round";
+  restartButton.addEventListener("click", restartQuiz);
+
+  optionsElement.appendChild(restartButton);
+
+  feedbackElement.textContent = "Keep learning and improving!";
+}
 
 function restartQuiz() {
+  clearInterval(timer);
 
-    clearInterval(timer);
+  current = 0;
+  score = 0;
+  answered = false;
+  completed = false;
 
-    current = 0;
-    score = 0;
-    answered = false;
+  quizQuestions = shuffleArray(questions).slice(0, QUESTIONS_PER_ROUND);
 
-    shuffleArray(quizQuestions);
-
-    updateScore();
-
-    loadQuestion();
+  updateScore();
+  loadQuestion();
 }
 
-// ========================================
-// FIREBASE AUTHENTICATION
-// ========================================
+function startQuiz() {
+  quizQuestions = shuffleArray(questions).slice(0, QUESTIONS_PER_ROUND);
+  current = 0;
+  score = 0;
+  updateScore();
+  loadQuestion();
+}
 
-firebase.auth().onAuthStateChanged(user => {
-
+// Firebase login protection
+if (typeof firebase !== "undefined" && firebase.auth) {
+  firebase.auth().onAuthStateChanged(user => {
     if (user) {
-
-        loadQuestion();
-
+      startQuiz();
     } else {
-
-        clearInterval(timer);
-
-        window.location.href = "login.html";
+      clearInterval(timer);
+      window.location.href = "login.html";
     }
-
-});
+  });
+} else {
+  console.error("Firebase authentication is not available.");
+  if (questionElement) {
+    questionElement.textContent = "Unable to connect to the login service. Please refresh.";
+  }
+}
