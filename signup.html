@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Sign Up - Ghana Quiz Earn</title>
+<title>Sign Up - QuizLearn</title>
 
 <style>
 * {
@@ -43,7 +42,9 @@ h2 {
   color: #22c55e;
 }
 
-input {
+input[type="text"],
+input[type="email"],
+input[type="password"] {
   width: 100%;
   padding: 14px;
   margin: 10px 0;
@@ -56,6 +57,31 @@ input {
 
 input::placeholder {
   color: #94a3b8;
+}
+
+.hint {
+  font-size: 12px;
+  color: #94a3b8;
+  margin: -4px 0 6px;
+}
+
+.terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 14px 0 4px;
+  font-size: 13px;
+  color: #cbd5e1;
+  line-height: 1.4;
+}
+
+.terms input {
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.terms a {
+  color: #3b82f6;
 }
 
 button {
@@ -113,6 +139,17 @@ button:disabled {
     <form id="signupForm">
 
       <input
+        type="text"
+        id="nickname"
+        placeholder="Choose a nickname"
+        autocomplete="nickname"
+        minlength="3"
+        maxlength="20"
+        required
+      >
+      <p class="hint">Shown on the public leaderboard. Don't use your full real name.</p>
+
+      <input
         type="email"
         id="email"
         placeholder="Enter your email"
@@ -123,11 +160,17 @@ button:disabled {
       <input
         type="password"
         id="password"
-        placeholder="Create password (at least 6 characters)"
+        placeholder="Create password (at least 8 characters)"
         autocomplete="new-password"
-        minlength="6"
+        minlength="8"
         required
       >
+
+      <label class="terms">
+        <input type="checkbox" id="agree" required>
+        <span>I agree to the <a href="terms.html" target="_blank">Terms</a>
+        and <a href="privacy.html" target="_blank">Privacy Policy</a>.</span>
+      </label>
 
       <button type="submit" id="signupButton">
         Sign Up
@@ -170,11 +213,19 @@ document.getElementById("signupForm")
 
   e.preventDefault();
 
+  const nickname = document.getElementById("nickname").value.trim();
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
   const button = document.getElementById("signupButton");
   const message = document.getElementById("message");
+
+  if (!/^[A-Za-z0-9_ .-]{3,20}$/.test(nickname)) {
+    message.style.color = "#fca5a5";
+    message.textContent =
+      "Nickname must be 3-20 characters: letters, numbers, spaces, . _ -";
+    return;
+  }
 
   button.disabled = true;
   button.textContent = "Creating Account...";
@@ -182,7 +233,18 @@ document.getElementById("signupForm")
 
   try {
 
-    await auth.createUserWithEmailAndPassword(email, password);
+    const cred = await auth.createUserWithEmailAndPassword(email, password);
+
+    // Save the nickname, then refresh the login token so the server sees it.
+    await cred.user.updateProfile({ displayName: nickname });
+    await cred.user.getIdToken(true);
+
+    // Send a verification email (does not block the user).
+    try {
+      await cred.user.sendEmailVerification();
+    } catch (mailError) {
+      console.warn("Verification email not sent:", mailError);
+    }
 
     message.style.color = "#22c55e";
     message.textContent = "Account created successfully!";
